@@ -32,8 +32,8 @@
     "36b62065d429a45f"
    ],
    "baselined": true,
-   "last_checked_tick": 21851,
-   "last_checked_at": 1795919448.131026,
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
    "fail_streak": 0
   },
   "ig_story": {
@@ -129,9 +129,9 @@
     "2124796057502830883"
    ],
    "baselined": true,
-   "last_checked_tick": 21853,
-   "last_checked_at": 1795920048.337549,
-   "fail_streak": 1
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
+   "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
    "seen": [
@@ -273,9 +273,9 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 21851,
-   "last_checked_at": 1795919448.131026,
-   "fail_streak": 5
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
+   "fail_streak": 6
   },
   "x_hmnews_info": {
    "seen": [
@@ -307,9 +307,9 @@
     "2123725173761495308"
    ],
    "baselined": true,
-   "last_checked_tick": 21851,
-   "last_checked_at": 1795919448.131026,
-   "fail_streak": 3
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
+   "fail_streak": 0
   },
   "x_elekashi_ofcl": {
    "seen": [
@@ -345,9 +345,9 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 21853,
-   "last_checked_at": 1795920048.337549,
-   "fail_streak": 3
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
+   "fail_streak": 4
   },
   "site_ek": {
    "seen": [
@@ -377,8 +377,8 @@
     "91ee995979bebb7b"
    ],
    "baselined": true,
-   "last_checked_tick": 21851,
-   "last_checked_at": 1795919448.131026,
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -421,8 +421,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 21851,
-   "last_checked_at": 1795919448.131026,
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -438,8 +438,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 21851,
-   "last_checked_at": 1795919448.131026,
+   "last_checked_tick": 21854,
+   "last_checked_at": 1795920348.888265,
    "fail_streak": 0
   },
   "ig_post": {
@@ -566,7 +566,7 @@
    "fail_streak": 0
   }
  },
- "tick": 21853,
+ "tick": 21854,
  "last_sweep_hour": "2026-11-29T02",
  "ig_anon_proxies": [
   {
