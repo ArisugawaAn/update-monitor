@@ -129,8 +129,8 @@
     "2124796057502830883"
    ],
    "baselined": true,
-   "last_checked_tick": 21875,
-   "last_checked_at": 1795926953.269355,
+   "last_checked_tick": 21876,
+   "last_checked_at": 1795927254.248136,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -182,8 +182,8 @@
     "vvA4Ch8u3fA"
    ],
    "baselined": true,
-   "last_checked_tick": 21874,
-   "last_checked_at": 1795926646.633439,
+   "last_checked_tick": 21876,
+   "last_checked_at": 1795927254.248136,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -206,8 +206,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 21874,
-   "last_checked_at": 1795926646.633439,
+   "last_checked_tick": 21876,
+   "last_checked_at": 1795927254.248136,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -249,8 +249,8 @@
     "count-23"
    ],
    "baselined": true,
-   "last_checked_tick": 21874,
-   "last_checked_at": 1795926646.633439,
+   "last_checked_tick": 21876,
+   "last_checked_at": 1795927254.248136,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -345,9 +345,9 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 21875,
-   "last_checked_at": 1795926953.269355,
-   "fail_streak": 2
+   "last_checked_tick": 21876,
+   "last_checked_at": 1795927254.248136,
+   "fail_streak": 0
   },
   "site_ek": {
    "seen": [
@@ -561,23 +561,23 @@
     "story-1795359025"
    ],
    "baselined": true,
-   "last_checked_tick": 21874,
-   "last_checked_at": 1795926646.633439,
+   "last_checked_tick": 21876,
+   "last_checked_at": 1795927254.248136,
    "fail_streak": 0
   }
  },
- "tick": 21875,
+ "tick": 21876,
  "last_sweep_hour": "2026-11-29T04",
  "ig_anon_proxies": [
   {
    "proxy": "103.147.134.99:8082",
-   "ok_at": 1795926060.879797,
-   "fails": 1
+   "ok_at": 1795927266.0538454,
+   "fails": 0
   },
   {
    "proxy": "103.61.226.182:8080",
    "ok_at": 1795926691.4907842,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "170.80.202.216:999",
