@@ -129,9 +129,9 @@
     "2124796057502830883"
    ],
    "baselined": true,
-   "last_checked_tick": 21951,
-   "last_checked_at": 1795950918.2688,
-   "fail_streak": 1
+   "last_checked_tick": 21952,
+   "last_checked_at": 1795951217.513992,
+   "fail_streak": 2
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
    "seen": [
@@ -182,8 +182,8 @@
     "vvA4Ch8u3fA"
    ],
    "baselined": true,
-   "last_checked_tick": 21950,
-   "last_checked_at": 1795950615.616429,
+   "last_checked_tick": 21952,
+   "last_checked_at": 1795951217.513992,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -206,8 +206,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 21950,
-   "last_checked_at": 1795950615.616429,
+   "last_checked_tick": 21952,
+   "last_checked_at": 1795951217.513992,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -228,7 +228,8 @@
     "count-20",
     "count-21",
     "count-22",
-    "count-23"
+    "count-23",
+    "count-24"
    ],
    "notified": [
     "count-6",
@@ -246,11 +247,12 @@
     "count-20",
     "count-21",
     "count-22",
-    "count-23"
+    "count-23",
+    "count-24"
    ],
    "baselined": true,
-   "last_checked_tick": 21950,
-   "last_checked_at": 1795950615.616429,
+   "last_checked_tick": 21952,
+   "last_checked_at": 1795951217.513992,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -345,8 +347,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 21951,
-   "last_checked_at": 1795950918.2688,
+   "last_checked_tick": 21952,
+   "last_checked_at": 1795951217.513992,
    "fail_streak": 0
   },
   "site_ek": {
@@ -561,12 +563,12 @@
     "story-1795359025"
    ],
    "baselined": true,
-   "last_checked_tick": 21950,
-   "last_checked_at": 1795950615.616429,
+   "last_checked_tick": 21952,
+   "last_checked_at": 1795951217.513992,
    "fail_streak": 0
   }
  },
- "tick": 21951,
+ "tick": 21952,
  "last_sweep_hour": "2026-11-29T11",
  "ig_anon_proxies": [
   {
@@ -586,7 +588,7 @@
   },
   {
    "proxy": "34.43.46.91:443",
-   "ok_at": 1795950617.7478518,
+   "ok_at": 1795951219.3673537,
    "fails": 0
   },
   {
