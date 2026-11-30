@@ -69,14 +69,18 @@ X_USERS = [  # 按优先级排列：主号在前；每个账号 = 独立 source�
 X_USER = X_USERS[0]  # 兼容保留：旧单账号入口默认主号
 X_UA = "Feedfetcher-Google; (+http://www.google.com/feedfetcher.html)"
 X_MIRRORS = [  # 按优先级排列；按顺序尝试，遇到第一个成功的就停止
-    "https://nitter.kareem.one",
-    "https://nitter.miningtcup.me",
-    "https://nitter.meowing.monster",
-    "https://nitter.xitter.cc",
+    # 2026-08 X Corp 对 Nitter 项目发 C&D → 公共 nitter 实例大面积死亡，原 8 个
+    # 镜像实测全部失效（429/403/401/302/503/超时，无一返回 RSS）。现役池 = 
+    # Teapawt（nitter 兼容替代项目）7 个域名，实测 RSS 全部 200 + ~20 items
+    # （延迟 2-4s）；末位保留一个非同族实例作多样性备份。需定期复核此表。
+    "https://teapaw.org",
+    "https://teapawt.net",
+    "https://teapawt.org",
+    "https://nitter.gq",
+    "https://xitter.cf",
+    "https://xitter.gq",
+    "https://goyimx.com",
     "https://nitter.jaydenha.uk",
-    "https://nitter.click",
-    "https://x.n0g.xyz",
-    "https://tw.eir-nya.gay",
 ]
 # 最后兜底：公开代抓服务（它的服务器出口，绕开对数据中心 IP 的封锁；免费 20 次/分钟）
 X_PROXY = "https://r.jina.ai"
