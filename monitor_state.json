@@ -34,8 +34,8 @@
     "98e15cb3554fb5de"
    ],
    "baselined": true,
-   "last_checked_tick": 22922,
-   "last_checked_at": 1796249760.686749,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "ig_story": {
@@ -143,8 +143,8 @@
     "2127603068451827731"
    ],
    "baselined": true,
-   "last_checked_tick": 22924,
-   "last_checked_at": 1796250361.091179,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -198,8 +198,8 @@
     "1xpU3Y050ZM"
    ],
    "baselined": true,
-   "last_checked_tick": 22923,
-   "last_checked_at": 1796250061.519889,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -222,8 +222,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 22923,
-   "last_checked_at": 1796250061.519889,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -267,8 +267,8 @@
     "count-24"
    ],
    "baselined": true,
-   "last_checked_tick": 22923,
-   "last_checked_at": 1796250061.519889,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -291,8 +291,8 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 22922,
-   "last_checked_at": 1796249760.686749,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "x_hmnews_info": {
@@ -325,8 +325,8 @@
     "2123725173761495308"
    ],
    "baselined": true,
-   "last_checked_tick": 22922,
-   "last_checked_at": 1796249760.686749,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "x_elekashi_ofcl": {
@@ -363,8 +363,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 22924,
-   "last_checked_at": 1796250361.091179,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "site_ek": {
@@ -395,8 +395,8 @@
     "91ee995979bebb7b"
    ],
    "baselined": true,
-   "last_checked_tick": 22922,
-   "last_checked_at": 1796249760.686749,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -439,8 +439,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 22922,
-   "last_checked_at": 1796249760.686749,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -456,8 +456,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 22922,
-   "last_checked_at": 1796249760.686749,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   },
   "ig_post": {
@@ -585,37 +585,47 @@
     "story-1796052906"
    ],
    "baselined": true,
-   "last_checked_tick": 22923,
-   "last_checked_at": 1796250061.519889,
+   "last_checked_tick": 22925,
+   "last_checked_at": 1796250659.81086,
    "fail_streak": 0
   }
  },
- "tick": 22924,
+ "tick": 22925,
  "last_sweep_hour": "2026-12-02T22",
  "ig_anon_proxies": [
   {
-   "proxy": "103.176.97.208:8082",
-   "ok_at": 1796248873.4485283,
-   "fails": 2
-  },
-  {
    "proxy": "189.51.168.30:999",
    "ok_at": 1796249469.7276645,
-   "fails": 1
+   "fails": 2
   },
   {
    "proxy": "190.124.252.129:6666",
    "ok_at": 1796250085.9197972,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "202.136.83.167:8090",
    "ok_at": 1796250085.9198008,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "103.238.232.42:8080",
    "ok_at": 1796250092.233987,
+   "fails": 1
+  },
+  {
+   "proxy": "190.94.218.61:999",
+   "ok_at": 1796250689.1018877,
+   "fails": 0
+  },
+  {
+   "proxy": "102.201.110.207:8080",
+   "ok_at": 1796250689.101892,
+   "fails": 0
+  },
+  {
+   "proxy": "163.223.117.201:7777",
+   "ok_at": 1796250694.4981322,
    "fails": 0
   }
  ],
