@@ -151,8 +151,8 @@
     "2129518916586426821"
    ],
    "baselined": true,
-   "last_checked_tick": 24151,
-   "last_checked_at": 1796616381.537823,
+   "last_checked_tick": 24152,
+   "last_checked_at": 1796616677.064349,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -206,8 +206,8 @@
     "1xpU3Y050ZM"
    ],
    "baselined": true,
-   "last_checked_tick": 24150,
-   "last_checked_at": 1796616076.529567,
+   "last_checked_tick": 24152,
+   "last_checked_at": 1796616677.064349,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -230,8 +230,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 24150,
-   "last_checked_at": 1796616076.529567,
+   "last_checked_tick": 24152,
+   "last_checked_at": 1796616677.064349,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -275,8 +275,8 @@
     "count-24"
    ],
    "baselined": true,
-   "last_checked_tick": 24150,
-   "last_checked_at": 1796616076.529567,
+   "last_checked_tick": 24152,
+   "last_checked_at": 1796616677.064349,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -373,8 +373,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 24151,
-   "last_checked_at": 1796616381.537823,
+   "last_checked_tick": 24152,
+   "last_checked_at": 1796616677.064349,
    "fail_streak": 0
   },
   "site_ek": {
@@ -599,18 +599,18 @@
     "story-1796551312"
    ],
    "baselined": true,
-   "last_checked_tick": 24150,
-   "last_checked_at": 1796616076.529567,
+   "last_checked_tick": 24152,
+   "last_checked_at": 1796616677.064349,
    "fail_streak": 0
   }
  },
- "tick": 24151,
+ "tick": 24152,
  "last_sweep_hour": "2026-12-07T04",
  "ig_anon_proxies": [
   {
    "proxy": "190.12.150.244:999",
-   "ok_at": 1796614884.467328,
-   "fails": 1
+   "ok_at": 1796616691.75993,
+   "fails": 0
   },
   {
    "proxy": "38.156.238.32:999",
@@ -630,7 +630,7 @@
   {
    "proxy": "124.83.118.108:8082",
    "ok_at": 1796616088.8281314,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "103.166.33.56:8080",
