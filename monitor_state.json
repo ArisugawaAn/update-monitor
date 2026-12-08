@@ -153,8 +153,8 @@
     "2129949478690173113"
    ],
    "baselined": true,
-   "last_checked_tick": 24584,
-   "last_checked_at": 1796746526.328492,
+   "last_checked_tick": 24585,
+   "last_checked_at": 1796746815.745493,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -212,8 +212,8 @@
     "-BLZnnsEZKI"
    ],
    "baselined": true,
-   "last_checked_tick": 24583,
-   "last_checked_at": 1796746216.056603,
+   "last_checked_tick": 24585,
+   "last_checked_at": 1796746815.745493,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -236,8 +236,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 24583,
-   "last_checked_at": 1796746216.056603,
+   "last_checked_tick": 24585,
+   "last_checked_at": 1796746815.745493,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -285,8 +285,8 @@
     "count-26"
    ],
    "baselined": true,
-   "last_checked_tick": 24583,
-   "last_checked_at": 1796746216.056603,
+   "last_checked_tick": 24585,
+   "last_checked_at": 1796746815.745493,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -383,8 +383,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 24584,
-   "last_checked_at": 1796746526.328492,
+   "last_checked_tick": 24585,
+   "last_checked_at": 1796746815.745493,
    "fail_streak": 0
   },
   "site_ek": {
@@ -615,12 +615,12 @@
     "story-1796653213"
    ],
    "baselined": true,
-   "last_checked_tick": 24583,
-   "last_checked_at": 1796746216.056603,
+   "last_checked_tick": 24585,
+   "last_checked_at": 1796746815.745493,
    "fail_streak": 0
   }
  },
- "tick": 24584,
+ "tick": 24585,
  "last_sweep_hour": "2026-12-08T16",
  "ig_anon_proxies": [
   {
@@ -640,13 +640,13 @@
   },
   {
    "proxy": "34.43.46.91:80",
-   "ok_at": 1796745629.5690105,
-   "fails": 1
+   "ok_at": 1796746842.0477078,
+   "fails": 0
   },
   {
    "proxy": "213.131.85.28:1976",
    "ok_at": 1796746243.3948367,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "68.225.17.237:4228",
