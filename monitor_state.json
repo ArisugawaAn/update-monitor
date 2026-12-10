@@ -155,8 +155,8 @@
     "2130649571579805945"
    ],
    "baselined": true,
-   "last_checked_tick": 25101,
-   "last_checked_at": 1796901324.692759,
+   "last_checked_tick": 25102,
+   "last_checked_at": 1796901619.692902,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -216,8 +216,8 @@
     "Ao3mONUuqZU"
    ],
    "baselined": true,
-   "last_checked_tick": 25100,
-   "last_checked_at": 1796901018.751802,
+   "last_checked_tick": 25102,
+   "last_checked_at": 1796901619.692902,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -240,8 +240,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 25100,
-   "last_checked_at": 1796901018.751802,
+   "last_checked_tick": 25102,
+   "last_checked_at": 1796901619.692902,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -291,8 +291,8 @@
     "count-27"
    ],
    "baselined": true,
-   "last_checked_tick": 25100,
-   "last_checked_at": 1796901018.751802,
+   "last_checked_tick": 25102,
+   "last_checked_at": 1796901619.692902,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -389,8 +389,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 25101,
-   "last_checked_at": 1796901324.692759,
+   "last_checked_tick": 25102,
+   "last_checked_at": 1796901619.692902,
    "fail_streak": 0
   },
   "site_ek": {
@@ -596,7 +596,8 @@
     "DgpRRochEBD",
     "story-1796653213",
     "Dguo7jiy35o",
-    "DgupK2iBHSV"
+    "DgupK2iBHSV",
+    "story-1796901241"
    ],
    "notified": [
     "story-1792823116",
@@ -622,15 +623,16 @@
     "DgpRRochEBD",
     "story-1796653213",
     "Dguo7jiy35o",
-    "DgupK2iBHSV"
+    "DgupK2iBHSV",
+    "story-1796901241"
    ],
    "baselined": true,
-   "last_checked_tick": 25100,
-   "last_checked_at": 1796901018.751802,
+   "last_checked_tick": 25102,
+   "last_checked_at": 1796901619.692902,
    "fail_streak": 0
   }
  },
- "tick": 25101,
+ "tick": 25102,
  "last_sweep_hour": "2026-12-10T11",
  "ig_anon_proxies": [
   {
@@ -650,7 +652,7 @@
   },
   {
    "proxy": "170.244.91.137:999",
-   "ok_at": 1796901032.3296862,
+   "ok_at": 1796901628.049604,
    "fails": 0
   },
   {
