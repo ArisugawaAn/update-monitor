@@ -155,8 +155,8 @@
     "2130649571579805945"
    ],
    "baselined": true,
-   "last_checked_tick": 25045,
-   "last_checked_at": 1796884515.793881,
+   "last_checked_tick": 25046,
+   "last_checked_at": 1796884817.968703,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -216,8 +216,8 @@
     "Ao3mONUuqZU"
    ],
    "baselined": true,
-   "last_checked_tick": 25044,
-   "last_checked_at": 1796884219.275028,
+   "last_checked_tick": 25046,
+   "last_checked_at": 1796884817.968703,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -240,8 +240,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 25044,
-   "last_checked_at": 1796884219.275028,
+   "last_checked_tick": 25046,
+   "last_checked_at": 1796884817.968703,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -291,8 +291,8 @@
     "count-27"
    ],
    "baselined": true,
-   "last_checked_tick": 25044,
-   "last_checked_at": 1796884219.275028,
+   "last_checked_tick": 25046,
+   "last_checked_at": 1796884817.968703,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -389,8 +389,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 25045,
-   "last_checked_at": 1796884515.793881,
+   "last_checked_tick": 25046,
+   "last_checked_at": 1796884817.968703,
    "fail_streak": 0
   },
   "site_ek": {
@@ -625,12 +625,12 @@
     "DgupK2iBHSV"
    ],
    "baselined": true,
-   "last_checked_tick": 25044,
-   "last_checked_at": 1796884219.275028,
-   "fail_streak": 1
+   "last_checked_tick": 25046,
+   "last_checked_at": 1796884817.968703,
+   "fail_streak": 0
   }
  },
- "tick": 25045,
+ "tick": 25046,
  "last_sweep_hour": "2026-12-10T06",
  "ig_anon_proxies": [
   {
@@ -660,13 +660,13 @@
   },
   {
    "proxy": "1.52.182.211:40000",
-   "ok_at": 1796884248.7949169,
+   "ok_at": 1796884831.4608538,
    "fails": 0
   },
   {
    "proxy": "201.220.112.106:999",
    "ok_at": 1796884251.5845256,
-   "fails": 0
+   "fails": 1
   }
  ],
  "ig_story_routes": {
