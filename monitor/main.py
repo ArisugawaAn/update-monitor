@@ -32,6 +32,33 @@ def build_sources() -> list:
     ]
 
 
+def _stale_burst(key: str, updates: list, now_ts: float) -> list:
+    """批量过期内容（拦截对象）：单轮新内容达到 config.BURST_MIN 条时，才把其中
+    发布时间早于 BURST_STALE_HOURS 小时的挑出来。平时每轮 0–2 条 → 直接返回
+    []，不做任何时间比较；只读内存里已有的发布时间，零网络请求。"""
+    if len(updates) < config.BURST_MIN or not config.burst_guard_enabled(key):
+        return []
+    cutoff = now_ts - config.BURST_STALE_HOURS * 3600
+    return [u for u in updates
+            if u.published_at is not None and u.published_at.timestamp() < cutoff]
+
+
+def _stale_burst_alert(key: str, stale: list) -> None:
+    """一封异常邮件替代 N 封逐条通知：说明拦截原因，并列出全部条目供人工核对。"""
+    ts = sorted(u.published_at for u in stale)
+    account = stale[0].account_name
+    lines = [f"- {u.published_at:%m-%d %H:%M} UTC  {(u.title or u.text or '')[:60]}  {u.url or ''}"
+             for u in stale]
+    body = (f"源 {key}（{account}）本轮一次性出现 {len(stale)} 条“新”内容，但它们的发布时间"
+            f"都在 {ts[0]:%Y-%m-%d %H:%M} — {ts[-1]:%Y-%m-%d %H:%M} UTC，全部早于 "
+            f"{config.BURST_STALE_HOURS} 小时前。\n"
+            f"这更像是数据源/镜像站返回了历史内容，而不是真的新动态。\n\n"
+            f"已拦截：这些条目只登记、不逐条通知，之后也不会再重复提醒。\n"
+            f"如需核对，以下是全部条目：\n" + "\n".join(lines[:30])
+            + (f"\n…另有 {len(lines) - 30} 条未列出" if len(lines) > 30 else ""))
+    email.send_alert(f"【监测报警】{key} 单轮出现 {len(stale)} 条过期内容，已拦截", body)
+
+
 def run_once(sources: list, state: dict, counters: dict, disabled: set,
              now: float | None = None, tick: int | None = None) -> tuple[list[tuple[str, str]], int, int]:
     """返回 (摘要, 成功源数, 失败源数)。全部失败时 main 以非零退出，让 CI 可见。
@@ -43,6 +70,8 @@ def run_once(sources: list, state: dict, counters: dict, disabled: set,
     失败冷却：仅 config.COOLDOWN_SOURCES 内的源（当前 = ig_post）失败后本源跳过
     N 轮（限流类失败更久），期间不发请求、不计成功/失败、其他源完全不受影响；
     检查恢复成功后自动解除冷却并重新武装报警（与 ig_story 的 checkpoint 同构）。
+    批量过期内容拦截：X 源单轮新增 ≥ config.BURST_MIN 条且发布时间很旧 → 不逐条
+    通知、不推 ekdb，只发一封异常邮件（_stale_burst；平时零触发、零请求）。
     counters 参数保留兼容（本地调试可读），实际以 state 为准。
     """
     summary: list[tuple[str, str]] = []
@@ -157,6 +186,15 @@ def run_once(sources: list, state: dict, counters: dict, disabled: set,
                 dead_note = f" [⚠ 失效已接管: {'、'.join(t for t, _ in dead)}]"
         notify_list, baseline = st.diff_new(state, src.key, updates)
         st.save_state(config.STATE_FILE, state)
+        # ---- 批量过期内容拦截：数据源一次吐出一批"没见过但很旧"的条目（镜像站
+        # 返回历史内容的典型症状）→ 不逐条通知、不推 ekdb，只发一封异常邮件。
+        # seen 已由 diff_new 登记，下轮不会再来；时间较新/未知的条目照常通知。
+        stale = _stale_burst(src.key, notify_list, now_ts)
+        n_new = len(notify_list)
+        if stale:
+            skip = {id(u) for u in stale}
+            notify_list = [u for u in notify_list if id(u) not in skip]
+            _stale_burst_alert(src.key, stale)
         delivered: list = []
         for u in notify_list:
             if email.send_update(u):
@@ -190,7 +228,8 @@ def run_once(sources: list, state: dict, counters: dict, disabled: set,
                 else:
                     push_note = f" [ekdb 目录同步失败: {msg}]"
         tag = " [baseline 建立，历史不通知]" if baseline else ""
-        summary.append((src.key, f"在场 {len(updates)} / 新 {len(notify_list)}{tag}{push_note}{dead_note}"))
+        guard_note = f"（其中 {len(stale)} 条过期内容已拦截，仅发一封异常邮件）" if stale else ""
+        summary.append((src.key, f"在场 {len(updates)} / 新 {n_new}{guard_note}{tag}{push_note}{dead_note}"))
     return summary, ok, fail
 
 
@@ -202,7 +241,11 @@ def health_check(sources: list) -> int:
     """
     lines: list[str] = []
     ok = 0
+    state = st.load_state(config.STATE_FILE)  # 只读：让源能做"当前时间线"等自检，不保存
     for src in sources:
+        set_state = getattr(src, "set_state", None)
+        if callable(set_state):
+            set_state(state)
         try:
             updates = src.check()
         except Exception as e:

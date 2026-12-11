@@ -113,3 +113,31 @@ reason, so there is no guessing which account to re-login. A cookie that dies
 while rotation covers it (the round still succeeds) triggers its own one-time
 alert immediately; the alert re-arms automatically once that cookie serves
 again, and the test-email health snapshot lists taken-over cookies too.
+
+## X mirror pool & stale-burst guard (2026-12)
+
+The X source tries `config.X_MIRRORS` in order (direct, then each via `r.jina.ai`)
+and stops at the first feed that passes the "current timeline" check: the feed must
+contain most of the recent tweets already seen for that account (`X_KNOWN_RECENT` /
+`X_MIN_OVERLAP` / `X_REGRESSION_GRACE_S`). A feed that merely parses — e.g. a mirror
+returning a dump of years-old tweets — is rejected and the next candidate is tried;
+if none passes, the source fails loudly (alert after `ALERT_THRESHOLD` rounds)
+instead of silently reporting "healthy". A full outage costs at most
+`X_CHECK_BUDGET_S` seconds per check.
+
+Free Nitter-style mirrors come and go. The teapawt family has been the only reliable
+one since 2026-11; as of 2026-12-11 it shows a human Cloudflare check during an
+anti-DDoS period, which scripts must not bypass — the source simply fails until the
+check is lifted. Re-validate the list from time to time with
+`curl -A "Feedfetcher-Google" https://<mirror>/<user>/rss`.
+
+Stale-burst guard (X sources only): when one check yields >= `BURST_MIN` new items
+and some were published more than `BURST_STALE_HOURS` ago, those items are recorded
+as seen but **not** mailed individually and not pushed to ekdb — a single alert lists
+them instead. Smaller batches, recent items and items without a publish time are
+notified exactly as before; the guard makes no network requests, so normal rounds are
+unaffected.
+
+State is committed even when the monitor step exits non-zero (rounds in which only
+X sources were due and all failed), so fail streaks and the round counter keep
+advancing and the other sources keep their cadence during an X outage.

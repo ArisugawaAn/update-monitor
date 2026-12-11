@@ -68,22 +68,38 @@ X_USERS = [  # 按优先级排列：主号在前；每个账号 = 独立 source�
 ]
 X_USER = X_USERS[0]  # 兼容保留：旧单账号入口默认主号
 X_UA = "Feedfetcher-Google; (+http://www.google.com/feedfetcher.html)"
-X_MIRRORS = [  # 按优先级排列；按顺序尝试，遇到第一个成功的就停止
-    # 2026-08 X Corp 对 Nitter 项目发 C&D → 公共 nitter 实例大面积死亡，原 8 个
-    # 镜像实测全部失效（429/403/401/302/503/超时，无一返回 RSS）。现役池 = 
-    # Teapawt（nitter 兼容替代项目）7 个域名，实测 RSS 全部 200 + ~20 items
-    # （延迟 2-4s）；末位保留一个非同族实例作多样性备份。需定期复核此表。
+X_MIRRORS = [  # 按优先级排列；按顺序尝试，遇到第一个通过校验的就停止
+    # 2026-08 X Corp 对 Nitter 项目发 C&D → 公共 nitter 实例大面积死亡。现役池 =
+    # Teapawt（nitter 兼容替代项目）6 个域名：2026-11-30 ~ 12-10 实测稳定返回最新
+    # 时间线（~20 条）。2026-12-10 起该站因流量激增开启全站 Cloudflare 人工校验
+    # （anti-DDoS，"until it drops back to normal"）——脚本无法也不应绕过，本源
+    # 会如实连续失败并报警；校验解除后自动恢复，无需改代码。
+    # 末两位是非同族兜底（真正的 nitter 实例，多数时间被 X 限流/防护墙拦住，
+    # 只在前面全灭时才轮到），避免整族同生共死。需定期复核此表。
+    # 已剔除 goyimx.com：2026-12-11 实测其 RSS 是 100 条 2019–2025 的历史推文
+    # （不是时间线），曾让监控"假成功"数小时并触发旧消息轰炸。
     "https://teapaw.org",
     "https://teapawt.net",
     "https://teapawt.org",
     "https://nitter.gq",
     "https://xitter.cf",
     "https://xitter.gq",
-    "https://goyimx.com",
+    "https://nitter.private.coffee",
     "https://nitter.jaydenha.uk",
 ]
 # 最后兜底：公开代抓服务（它的服务器出口，绕开对数据中心 IP 的封锁；免费 20 次/分钟）
 X_PROXY = "https://r.jina.ai"
+# 单次检查的墙钟预算：全灭时候选再多，也只尝试到预算用完为止（不中止在途请求），
+# 避免把一轮 Action 拖到超时。健康时第一个候选就返回，预算用不上。
+X_CHECK_BUDGET_S = 30
+X_DIRECT_TIMEOUT = (5, 15)   # 直接镜像 (连接, 读) 秒；读超时与旧版单值 15 等价
+X_JINA_TIMEOUT = (10, 30)    # 经 jina 代抓（实测 1.5-7s 返回）
+# "当前时间线"校验：feed 必须包含我们已见过的近期推文（按 ID 最新 X_KNOWN_RECENT
+# 条、且发布超过 X_REGRESSION_GRACE_S）中的至少 X_MIN_OVERLAP 条，否则判为
+# 历史合集/别人的时间线/过期缓存，换下一个候选（见 x_twitter._is_current_timeline）。
+X_KNOWN_RECENT = 5
+X_MIN_OVERLAP = 3
+X_REGRESSION_GRACE_S = 24 * 3600
 
 # ---- YouTube（官方频道 RSS，无账号） --------------------------------------
 YOUTUBE_CHANNELS = [
@@ -245,6 +261,20 @@ def in_quiet_hours_jst(key: str, now_ts: float) -> bool:
 # 连续“检查轮次”失败 N 次发一封（只在检查轮计数，跳过轮不计数）。
 # 时间含义：5 分钟源 6 轮 ≈ 30 分钟；10 分钟源 ≈ 60 分钟；15 分钟源 ≈ 90 分钟。
 ALERT_THRESHOLD = 6
+
+# ---- 批量过期内容拦截（2026-12-12） ----------------------------------------
+# 数据源一次吐出一批"没见过但发布时间很旧"的条目（镜像站返回历史内容的典型
+# 症状）→ 不逐条发邮件，只发一封异常邮件（列出全部条目供核对）。历史统计：
+# 正常每轮每源最多新增 2 条，≥5 条且含旧内容只会是数据源异常。
+# 触发条件：单轮新内容 ≥ BURST_MIN 条，把其中发布时间早于 BURST_STALE_HOURS
+# 小时的拦下。条数不足/时间较新/无发布时间的条目照常通知——平时零触发、零请求。
+BURST_MIN = 5
+BURST_STALE_HOURS = 24
+
+
+def burst_guard_enabled(key: str) -> bool:
+    """拦截只对 X 源启用（风险面在镜像站）；其他源行为与改动前完全一致。"""
+    return key == "x" or key.startswith("x_")
 
 # ---- 失败冷却（只对列出的源生效；其他源行为与改动前完全一致） ------------------
 # 两个 IG 源都走私有 API。触发 IG “Please wait a few minutes before you try

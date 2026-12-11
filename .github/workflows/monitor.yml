@@ -68,6 +68,12 @@ jobs:
         run: python -m monitor.main --test-email
 
       - name: Commit state
+        # monitor 步骤失败时也要回写：例如"只有 X 源到期且全部失败"会让 main 按设计
+        # exit 1，若此时跳过回写，本轮的 tick 和连败计数就丢了——连败每小时只 +1
+        # （报警从 30 分钟拖到数小时），tick 不前进还会卡住其他源的"每 N 轮"门控
+        # （X 全挂时 IG/YouTube/官网被拖成每小时一查）。被超时取消时 state 文件
+        # 可能只写了一半，那种情况不回写。
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "monitor-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

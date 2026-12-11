@@ -339,6 +339,242 @@ def test_x_accounts_poll_intervals():
     assert "miyamoto_hiroji" not in " ".join(urls)
 
 
+# ---------------- X 源加固：当前时间线校验 + 时间预算（2026-12-12） ----------------
+# 事故：镜像全灭后 goyimx.com 顶上来应答，返回 100 条 2019–2025 的历史推文。
+
+def _sid(age_s: float) -> str:
+    """age_s 秒之前对应的推文雪花 ID（与 x_twitter._tweet_ts 互逆）。"""
+    ms = time.time() * 1000 - age_s * 1000 - 1288834974657
+    return str(int(ms) << 22)
+
+
+def _rss(*ids: str) -> str:
+    items = "".join(f"<item><title>t {i}</title>"
+                    f"<link>https://mirror.test/u/status/{i}</link>"
+                    f"<pubDate>Mon, 01 Jan 2024 00:00:00 GMT</pubDate></item>" for i in ids)
+    return ('<?xml version="1.0"?><rss version="2.0"><channel><title>u / X</title>'
+            + items + "</channel></rss>")
+
+
+def _mock_x(monkeypatch, responses, clock=None):
+    """按候选顺序回放 responses=[(status, text)]；返回被请求的候选序号列表。"""
+    from monitor.sources import x_twitter
+    hits: list[int] = []
+    order = iter(range(len(responses)))
+
+    def fake_get(url, timeout=None, headers=None):
+        i = next(order)
+        hits.append(i)
+        if clock is not None:
+            clock["t"] += clock["step"]
+        status, text = responses[i]
+        return SimpleNamespace(status_code=status, text=text)
+
+    monkeypatch.setattr(x_twitter.requests, "get", fake_get)
+    monkeypatch.setattr(x_twitter, "_candidates", lambda user=None: [
+        (f"https://m{i}.test/{user}/rss", f"direct:m{i}", {}, 1) for i in range(len(responses))])
+    return hits
+
+
+def _x_seen(monkeypatch, ids):
+    from monitor.sources import x_twitter
+    monkeypatch.setattr(x_twitter, "_STATE",
+                        {"sources": {"x": {"seen": list(ids), "notified": [], "baselined": True}}})
+
+
+_DAY = 86400
+
+
+def _known():
+    """已见过的 5 条近期推文（3~20 天前，均超出 24h 宽限期）。"""
+    return [_sid(d * _DAY) for d in (3, 5, 8, 12, 20)]
+
+
+def test_x_rejects_history_dump_and_falls_through(monkeypatch):
+    """镜像返回历史合集（不含已知近期推文）→ 判为非当前时间线，换下一个候选。"""
+    from monitor.sources import x_twitter
+    known = _known()
+    _x_seen(monkeypatch, known)
+    junk = _rss(*[_sid(d * _DAY) for d in (400, 500, 600)])  # 一年多以前的旧推文
+    good = _rss(_sid(60), *known)                            # 当前时间线
+    hits = _mock_x(monkeypatch, [(200, junk), (200, good)])
+    entries, errors = x_twitter._fetch_entries("miyamoto_hiroji")
+    assert [len(entries), hits] == [6, [0, 1]]
+    assert "非当前时间线" in errors[0]
+
+
+def test_x_all_candidates_stale_fails_loudly(monkeypatch):
+    """全部候选都是历史合集 → SourceError：宁可报错报警，也不"假成功"。"""
+    from monitor.sources import x_twitter
+    _x_seen(monkeypatch, _known())
+    junk = _rss(*[_sid(d * _DAY) for d in (400, 500, 600)])
+    hits = _mock_x(monkeypatch, [(200, junk), (200, junk)])
+    with pytest.raises(SourceError, match="非当前时间线"):
+        x_twitter._fetch_entries("miyamoto_hiroji")
+    assert hits == [0, 1]
+
+
+def test_x_timeline_check_tolerates_missing_recent(monkeypatch):
+    """最新一条被删 / 镜像少收录一两类推文：仍含已知近期 5 条中的 3 条就算当前时间线。"""
+    from monitor.sources import x_twitter
+    known = _known()
+    _x_seen(monkeypatch, known)
+    hits = _mock_x(monkeypatch, [(200, _rss(_sid(60), known[1], known[2], known[3]))])
+    entries, errors = x_twitter._fetch_entries("miyamoto_hiroji")
+    assert len(entries) == 4 and hits == [0] and errors == []
+
+
+def test_x_recent_tweets_are_not_references(monkeypatch):
+    """宽限期内的推文不作参照：刚发的新推文镜像缓存还没跟上，也不误判。"""
+    from monitor.sources import x_twitter
+    known = _known()
+    _x_seen(monkeypatch, [_sid(600)] + known)     # 10 分钟前刚见过一条新推文
+    hits = _mock_x(monkeypatch, [(200, _rss(*known))])   # feed 里还没有它
+    entries, _ = x_twitter._fetch_entries("miyamoto_hiroji")
+    assert len(entries) == 5 and hits == [0]
+
+
+def test_x_few_known_requires_newest(monkeypatch):
+    """已知不足 3 条时退化为"必须包含最新的那条"。"""
+    from monitor.sources import x_twitter
+    newest, older = _sid(3 * _DAY), _sid(5 * _DAY)     # ID 只算一次：seen 与 feed 必须逐位一致
+    _x_seen(monkeypatch, [newest, older])
+    _mock_x(monkeypatch, [(200, _rss(older, _sid(9 * _DAY)))])
+    with pytest.raises(SourceError, match="非当前时间线"):
+        x_twitter._fetch_entries("miyamoto_hiroji")
+    _mock_x(monkeypatch, [(200, _rss(newest, older))])
+    assert len(x_twitter._fetch_entries("miyamoto_hiroji")[0]) == 2
+
+
+def test_x_no_seen_history_skips_timeline_check(monkeypatch):
+    """无 seen 历史（本地调试 / 新账号首轮）：不校验。"""
+    from monitor.sources import x_twitter
+    monkeypatch.setattr(x_twitter, "_STATE", None)
+    _mock_x(monkeypatch, [(200, _rss(*[_sid(d * _DAY) for d in (400, 500)]))])
+    assert len(x_twitter._fetch_entries("miyamoto_hiroji")[0]) == 2
+    _x_seen(monkeypatch, [])                      # 有 state 但该账号没见过任何推文
+    _mock_x(monkeypatch, [(200, _rss(*[_sid(d * _DAY) for d in (400, 500)]))])
+    assert len(x_twitter._fetch_entries("miyamoto_hiroji")[0]) == 2
+
+
+def test_x_source_reads_seen_of_its_own_account(monkeypatch):
+    """回归校验按各自的 source_key 读 seen：主号与次要号互不串用。"""
+    from monitor.sources import x_twitter
+    known = _known()
+    monkeypatch.setattr(x_twitter, "_STATE", {"sources": {
+        "x": {"seen": known, "notified": [], "baselined": True},
+        "x_paonews_info": {"seen": [], "notified": [], "baselined": True}}})
+    feed_ids = x_twitter._feed_ids([{"link": f"https://m/u/status/{i}"} for i in known])
+    now = time.time()
+    assert x_twitter._is_current_timeline(feed_ids, "miyamoto_hiroji", now)
+    assert x_twitter._is_current_timeline(set(), "paonews_info", now)   # 无历史 → 不校验
+
+
+def test_x_time_budget_bounds_full_outage(monkeypatch):
+    """全灭时候选再多，也只尝试到时间预算为止（在途请求不中止）。"""
+    from monitor import config
+    from monitor.sources import x_twitter
+    monkeypatch.setattr(config, "X_CHECK_BUDGET_S", 30)
+    clock = {"t": 0.0, "step": 20.0}
+    monkeypatch.setattr(x_twitter.time, "monotonic", lambda: clock["t"])
+    hits = _mock_x(monkeypatch, [(503, "")] * 5, clock=clock)
+    with pytest.raises(SourceError, match="时间预算"):
+        x_twitter._fetch_entries()
+    assert hits == [0, 1]
+
+
+def test_x_pool_excludes_history_dump_mirror():
+    """goyimx.com 的 RSS 是历史合集（2026-12-11 事故），不得回到候选池。"""
+    from monitor import config
+    assert "goyimx.com" not in " ".join(config.X_MIRRORS)
+    assert len(config.X_MIRRORS) == len(set(config.X_MIRRORS))       # 无重复
+    assert all(m.startswith("https://") and not m.endswith("/") for m in config.X_MIRRORS)
+
+
+# ---------------- 批量过期内容拦截（2026-12-12） ----------------
+
+def _bu(ext: str, age_h) -> Update:
+    from datetime import datetime, timedelta, timezone
+    pub = None if age_h is None else datetime.now(timezone.utc) - timedelta(hours=age_h)
+    return Update(source_key="x", platform="x", account_name="@u", content_type="tweet",
+                  external_id=ext, title=f"t{ext}", url=f"https://x.com/u/status/{ext}",
+                  published_at=pub)
+
+
+def _run_round(monkeypatch, key, updates, tick, state):
+    """跑一轮：返回 (逐条发出的更新, 报警邮件[(主题, 正文)], 摘要)。"""
+    from monitor import main as m
+    _no_save(monkeypatch)
+    sent, alerts = [], []
+    monkeypatch.setattr(m.email, "send_update", lambda u: sent.append(u) or True)
+    monkeypatch.setattr(m.email, "send_alert", lambda s, b: alerts.append((s, b)) or True)
+    src, _ = _fake_src(key, updates)
+    summary, ok, fail = m.run_once([src], state, {}, set(), tick=tick)
+    assert ok == 1 and fail == 0
+    return sent, alerts, summary
+
+
+def _baselined(key, last_tick):
+    state = _tick_state({key: last_tick})
+    st.diff_new(state, key, [])          # 建立基线：之后的新内容才通知
+    return state
+
+
+def test_stale_burst_sends_one_alert_not_emails(monkeypatch):
+    """单轮 6 条一年前的旧推文：不逐条发邮件，只发一封异常邮件并列出全部条目。"""
+    stale = [_bu(str(i), 24 * 400) for i in range(6)]
+    state = _baselined("x", 100)
+    sent, alerts, summary = _run_round(monkeypatch, "x", stale, 101, state)
+    assert sent == [] and len(alerts) == 1
+    assert "6 条过期内容" in alerts[0][0] and "历史内容" in alerts[0][1]
+    assert all(u.url in alerts[0][1] for u in stale)
+    assert set(state["sources"]["x"]["seen"]) == {u.external_id for u in stale}   # 已登记
+    assert state["sources"]["x"]["notified"] == []                                # 未当作已通知
+    assert "拦截" in summary[0][1] and "新 6" in summary[0][1]
+    sent, alerts, _ = _run_round(monkeypatch, "x", stale, 102, state)             # 下轮不再出现
+    assert sent == [] and alerts == []
+
+
+def test_recent_batch_notifies_normally(monkeypatch):
+    """同一账号半小时内连发 6 条（真的批量新动态）：照常逐条通知，不拦截。"""
+    fresh = [_bu(str(i), 0.5) for i in range(6)]
+    sent, alerts, summary = _run_round(monkeypatch, "x", fresh, 101, _baselined("x", 100))
+    assert sent == fresh and alerts == []
+    assert "拦截" not in summary[0][1]
+
+
+def test_small_stale_batch_notifies_normally(monkeypatch):
+    """条数没到 BURST_MIN：不触发，行为与改动前一致。"""
+    few = [_bu(str(i), 24 * 400) for i in range(3)]
+    sent, alerts, _ = _run_round(monkeypatch, "x", few, 101, _baselined("x", 100))
+    assert sent == few and alerts == []
+
+
+def test_mixed_batch_keeps_fresh_items(monkeypatch):
+    """旧内容混着真新动态：只拦旧的，新的一条照常通知。"""
+    fresh = _bu("new", 0.2)
+    batch = [_bu(str(i), 24 * 400) for i in range(6)] + [fresh]
+    state = _baselined("x", 100)
+    sent, alerts, _ = _run_round(monkeypatch, "x", batch, 101, state)
+    assert sent == [fresh] and len(alerts) == 1 and "6 条过期内容" in alerts[0][0]
+    assert state["sources"]["x"]["notified"] == ["new"]
+
+
+def test_burst_guard_only_for_x_sources(monkeypatch):
+    """拦截只对 X 源生效：官网等源的行为与改动前完全一致。"""
+    old = [_bu(str(i), 24 * 400) for i in range(6)]
+    sent, alerts, _ = _run_round(monkeypatch, "site_miyamoto", old, 101,
+                                 _baselined("site_miyamoto", 98))
+    assert sent == old and alerts == []
+
+
+def test_burst_guard_ignores_items_without_publish_time(monkeypatch):
+    """没有发布时间的条目年龄未知：不参与拦截，照常通知。"""
+    unknown = [_bu(str(i), None) for i in range(6)]
+    sent, alerts, _ = _run_round(monkeypatch, "x", unknown, 101, _baselined("x", 100))
+    assert sent == unknown and alerts == []
+
+
 def test_hour_sweep_forces_all_sources(monkeypatch):
     """自然小时第一次 tick：所有源（含 10 分钟源）强制访问一次；小时内按各自节奏。"""
     from monitor import main as m
