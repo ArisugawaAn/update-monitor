@@ -5,6 +5,13 @@
   2. 经 r.jina.ai 免费代抓同一批镜像 —— Actions 的数据中心 IP 被镜像
      Cloudflare 拦截时的兜底（jina 从自己的服务器出口访问）
 
+镜像与独立来源（config.X_FEEDS，如 FxEmbed 的 /feed.xml）按"族"交错：teapaw.org
+→ FxEmbed → teapawt.net → FxEmbed 另一部署 → 其余镜像 → jina。各家出故障的
+原因和恢复时间都不同，任何一家单独挂掉都只浪费几秒就轮到下一家。背景：
+2026-12-10 21:52 UTC 起 X 的 UserTweets 接口间歇性 500，所有第三方（Nitter /
+Teapawt / FxEmbed）同时受害——这是上游问题，换请求方出口（代理）无济于事，
+只能靠多候选、多轮次自然重试。
+
 能解析 ≠ 能用（2026-12-12 事故）：镜像全灭后 goyimx.com 顶上来应答，返回的却
 是 100 条 2019–2025 的历史推文——监控连续几小时"成功"却看不到任何新推文，
 还把这批旧推文当新动态推了出去。所以 feed 还要通过"当前时间线"校验
@@ -40,10 +47,16 @@ def _key(handle: str) -> str:
 
 def _candidates(user: str | None = None):
     handle = user or config.X_USER
+    feeds = [t.format(handle=handle) for t in config.X_FEEDS]
     out = []
-    for mirror in config.X_MIRRORS:
-        out.append((f"{mirror}/{handle}/rss", f"direct:{mirror}",
-                    {"User-Agent": config.X_UA}, config.X_DIRECT_TIMEOUT))
+    for i in range(max(len(config.X_MIRRORS), len(feeds))):
+        if i < len(config.X_MIRRORS):
+            mirror = config.X_MIRRORS[i]
+            out.append((f"{mirror}/{handle}/rss", f"direct:{mirror}",
+                        {"User-Agent": config.X_UA}, config.X_DIRECT_TIMEOUT))
+        if i < len(feeds):
+            out.append((feeds[i], f"feed:{feeds[i].split('/')[2]}",
+                        {"User-Agent": config.X_UA}, config.X_DIRECT_TIMEOUT))
     for mirror in config.X_MIRRORS:
         out.append((f"{config.X_PROXY}/{mirror}/{handle}/rss", f"jina:{mirror}",
                     {"User-Agent": config.BROWSER_UA}, config.X_JINA_TIMEOUT))

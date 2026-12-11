@@ -68,24 +68,35 @@ X_USERS = [  # 按优先级排列：主号在前；每个账号 = 独立 source�
 ]
 X_USER = X_USERS[0]  # 兼容保留：旧单账号入口默认主号
 X_UA = "Feedfetcher-Google; (+http://www.google.com/feedfetcher.html)"
-X_MIRRORS = [  # 按优先级排列；按顺序尝试，遇到第一个通过校验的就停止
-    # 2026-08 X Corp 对 Nitter 项目发 C&D → 公共 nitter 实例大面积死亡。现役池 =
+X_MIRRORS = [  # 镜像池；与 X_FEEDS 按族交错尝试，遇到第一个通过校验的就停止
+    # 2026-08 X Corp 对 Nitter 项目发 C&D → 公共 nitter 实例大面积死亡。
     # Teapawt（nitter 兼容替代项目）6 个域名：2026-11-30 ~ 12-10 实测稳定返回最新
-    # 时间线（~20 条）。2026-12-10 起该站因流量激增开启全站 Cloudflare 人工校验
-    # （anti-DDoS，"until it drops back to normal"）——脚本无法也不应绕过，本源
-    # 会如实连续失败并报警；校验解除后自动恢复，无需改代码。
-    # 末两位是非同族兜底（真正的 nitter 实例，多数时间被 X 限流/防护墙拦住，
-    # 只在前面全灭时才轮到），避免整族同生共死。需定期复核此表。
-    # 已剔除 goyimx.com：2026-12-11 实测其 RSS 是 100 条 2019–2025 的历史推文
-    # （不是时间线），曾让监控"假成功"数小时并触发旧消息轰炸。
+    # 时间线。2026-12-10 起该站因流量激增开启全站 Cloudflare 人工校验（anti-DDoS，
+    # "until it drops back to normal"）——脚本无法也不应绕过，候选失败就换下一家；
+    # 校验解除后它排在最前，自动恢复。
+    # 其后是真正的 nitter 实例（非同族兜底，多数时间被 X 限流/防护墙拦住，只在
+    # 前面全灭时才轮到）。已剔除 goyimx.com（RSS 是 100 条 2019–2025 的历史推文，
+    # 不是时间线；2026-12-11 曾让监控"假成功"并触发旧消息轰炸）和 nitter.jaydenha.uk
+    # （2026-11-30 起对脚本始终 403）。需定期复核此表。
     "https://teapaw.org",
     "https://teapawt.net",
     "https://teapawt.org",
     "https://nitter.gq",
     "https://xitter.cf",
     "https://xitter.gq",
+    "https://nitter.netbub.com",
+    "https://ruf.st",
     "https://nitter.private.coffee",
-    "https://nitter.jaydenha.uk",
+]
+# 与镜像池不同族的独立来源（整条 URL 模板，{handle} 占位）。各家出故障的原因和
+# 恢复的时间都不同，所以交错重试。FxEmbed：开源 Cloudflare Worker，官方支持的
+# RSS 输出（2 分钟公共缓存）；2026-12-12 实测其 20 条与 Teapawt 时间线逐条一致，
+# 格式兼容现有解析。背景：2026-12-10 21:52 UTC 起 X 的 UserTweets 接口间歇性 500
+# （FxEmbed/FxEmbed#2850），所有第三方同时受害——单次请求成功率随时段在 0~60%
+# 之间波动、与请求方 IP 无关，所以放两个独立部署，靠多候选、多轮次自然重试。
+X_FEEDS = [
+    "https://fxtwitter.com/{handle}/feed.xml?count=20",
+    "https://fixupx.com/{handle}/feed.xml?count=20",
 ]
 # 最后兜底：公开代抓服务（它的服务器出口，绕开对数据中心 IP 的封锁；免费 20 次/分钟）
 X_PROXY = "https://r.jina.ai"

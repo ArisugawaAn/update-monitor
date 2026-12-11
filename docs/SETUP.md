@@ -125,11 +125,21 @@ if none passes, the source fails loudly (alert after `ALERT_THRESHOLD` rounds)
 instead of silently reporting "healthy". A full outage costs at most
 `X_CHECK_BUDGET_S` seconds per check.
 
-Free Nitter-style mirrors come and go. The teapawt family has been the only reliable
-one since 2026-11; as of 2026-12-11 it shows a human Cloudflare check during an
-anti-DDoS period, which scripts must not bypass — the source simply fails until the
-check is lifted. Re-validate the list from time to time with
-`curl -A "Feedfetcher-Google" https://<mirror>/<user>/rss`.
+Candidates come from three independent families and are interleaved (one mirror, one
+feed, next mirror, ...): the teapawt nitter family (`X_MIRRORS`), FxEmbed's RSS output
+(`X_FEEDS`, `https://fxtwitter.com/<handle>/feed.xml` — an open-source Cloudflare
+Worker with a 2-minute public cache) and a few plain nitter instances. A failure in any
+one family only costs a few seconds before the next one is tried.
+
+Timeline: the teapawt family was the only reliable one from 2026-11 to 2026-12-10. On
+2026-12-10 ~21:52 UTC X's `UserTweets` endpoint started failing intermittently for
+every account (tracked as FxEmbed/FxEmbed#2850), which broke nitter instances, teapawt
+and FxEmbed at the same time; teapawt then turned on a human Cloudflare check
+(anti-DDoS) that scripts must not bypass. FxEmbed's per-request success varies between
+0% and ~60% over time and is independent of the caller's IP, so the source relies on
+several candidates and repeated rounds rather than on retries or proxies. Re-validate
+the lists from time to time with
+`curl -A "Feedfetcher-Google" https://fxtwitter.com/<handle>/feed.xml`.
 
 Stale-burst guard (X sources only): when one check yields >= `BURST_MIN` new items
 and some were published more than `BURST_STALE_HOURS` ago, those items are recorded

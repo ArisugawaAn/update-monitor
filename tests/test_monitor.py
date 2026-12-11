@@ -333,9 +333,9 @@ def test_x_accounts_poll_intervals():
     # 次要号 source_key 独立（去重作用域隔离）；主号旧 key 不变
     assert x_twitter.source().key == "x"
     assert x_twitter.source("paonews_info").key == "x_paonews_info"
-    # 次要号候选 URL 指向自己的 handle
+    # 次要号候选 URL 指向自己的 handle（镜像 /rss 与 FxEmbed /feed.xml 两种形态）
     urls = [u for u, _, _, _ in x_twitter._candidates("paonews_info")]
-    assert urls and all("/paonews_info/rss" in u for u in urls)
+    assert urls and all("/paonews_info/" in u for u in urls)
     assert "miyamoto_hiroji" not in " ".join(urls)
 
 
@@ -483,10 +483,69 @@ def test_x_time_budget_bounds_full_outage(monkeypatch):
     assert hits == [0, 1]
 
 
+def _fx_rss(rows) -> str:
+    """按 FxEmbed 真实输出的结构拼 feed：title=正文、link/guid=x.com 永久链接、
+    pubDate=RFC 822（由推文 ID 反推）、带 CDATA description。rows=[(id, text)]。"""
+    from datetime import datetime, timezone
+    from email.utils import format_datetime
+    items = ""
+    for i, text in rows:
+        ts = datetime.fromtimestamp(((int(i) >> 22) + 1288834974657) / 1000, tz=timezone.utc)
+        items += (f"<item><title>{text}</title><link>https://x.com/u/status/{i}</link>"
+                  f'<guid isPermaLink="true">https://x.com/u/status/{i}</guid>'
+                  f"<pubDate>{format_datetime(ts, usegmt=True)}</pubDate>"
+                  f"<description><![CDATA[<p>{text}<br />"
+                  f'<a href="https://example.com/x">https://example.com/x</a></p>]]></description></item>')
+    return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+            "<title>u (@u)</title><link>https://fxtwitter.com/u?count=20</link>"
+            "<description>Posts by @u</description>" + items + "</channel></rss>")
+
+
+def test_x_candidates_interleave_independent_families():
+    """镜像与独立来源按族交错：任何一家单独挂掉，都只浪费一个候选就轮到下一家。"""
+    from monitor import config
+    from monitor.sources import x_twitter
+    cands = x_twitter._candidates("paonews_info")
+    urls = [u for u, _, _, _ in cands]
+    labels = [l for _, l, _, _ in cands]
+    assert urls[0] == "https://teapaw.org/paonews_info/rss"
+    assert urls[1] == "https://fxtwitter.com/paonews_info/feed.xml?count=20"
+    assert urls[2] == "https://teapawt.net/paonews_info/rss"
+    assert urls[3] == "https://fixupx.com/paonews_info/feed.xml?count=20"
+    assert (labels[1], labels[3]) == ("feed:fxtwitter.com", "feed:fixupx.com")
+    # jina 代抓全部排在最后，且只包镜像；模板里的 {handle} 全部已替换
+    jina = [i for i, u in enumerate(urls) if u.startswith(config.X_PROXY)]
+    assert jina == list(range(len(urls) - len(config.X_MIRRORS), len(urls)))
+    assert not any("feed.xml" in urls[i] for i in jina)
+    assert not any("{" in u for u in urls)
+    assert len(urls) == len(set(urls))
+
+
+def test_x_fxembed_feed_end_to_end(monkeypatch):
+    """FxEmbed 形态的 feed：排在前面的镜像被拦（429）时轮到它，解析结果与镜像源一致。"""
+    from monitor.sources import x_twitter
+    known = _known()
+    new_id = _sid(600)                      # 10 分钟前的新推文
+    text = ("宮本浩次 「TOUR 2026〜2027 I AM HERO」、福岡公演チケットトレード受付をスタートしました。"
+            " [対象公演] 12/25(金)・26(土) #宮本浩次 https://m…")
+    feed = _fx_rss([(new_id, text)] + [(i, f"t {n}") for n, i in enumerate(known)])
+    _x_seen(monkeypatch, known)
+    hits = _mock_x(monkeypatch, [(429, ""), (200, feed)])
+    updates = x_twitter.check("miyamoto_hiroji")
+    assert hits == [0, 1]                                   # 第 2 个候选（FxEmbed）命中即停
+    assert [u.external_id for u in updates] == [new_id, *known]
+    first = updates[0]
+    assert first.url == f"https://x.com/miyamoto_hiroji/status/{new_id}"
+    assert first.title == text and first.account_name == "@miyamoto_hiroji"
+    assert first.published_at is not None and first.published_at.utcoffset().total_seconds() == 0
+    assert abs(first.published_at.timestamp() - (time.time() - 600)) < 5
+
+
 def test_x_pool_excludes_history_dump_mirror():
     """goyimx.com 的 RSS 是历史合集（2026-12-11 事故），不得回到候选池。"""
     from monitor import config
     assert "goyimx.com" not in " ".join(config.X_MIRRORS)
+    assert "nitter.jaydenha.uk" not in " ".join(config.X_MIRRORS)   # 对脚本始终 403
     assert len(config.X_MIRRORS) == len(set(config.X_MIRRORS))       # 无重复
     assert all(m.startswith("https://") and not m.endswith("/") for m in config.X_MIRRORS)
 
