@@ -216,7 +216,13 @@
     "1110348075917180928",
     "1326103624661917696",
     "1107586913462976512",
-    "2131314845001945187"
+    "2131314845001945187",
+    "2088254792653250974",
+    "2087751749553565792",
+    "2083895661179941356",
+    "2083422475480961183",
+    "2077710760588017871",
+    "2077349886216069516"
    ],
    "notified": [
     "2100887565540974636",
@@ -269,9 +275,9 @@
     "2131314845001945187"
    ],
    "baselined": true,
-   "last_checked_tick": 25400,
-   "last_checked_at": 1797052545.5671,
-   "fail_streak": 1
+   "last_checked_tick": 25401,
+   "last_checked_at": 1797052837.734266,
+   "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
    "seen": [
@@ -330,8 +336,8 @@
     "Ao3mONUuqZU"
    ],
    "baselined": true,
-   "last_checked_tick": 25399,
-   "last_checked_at": 1797052237.69866,
+   "last_checked_tick": 25401,
+   "last_checked_at": 1797052837.734266,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -354,8 +360,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 25399,
-   "last_checked_at": 1797052237.69866,
+   "last_checked_tick": 25401,
+   "last_checked_at": 1797052837.734266,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -405,8 +411,8 @@
     "count-27"
    ],
    "baselined": true,
-   "last_checked_tick": 25399,
-   "last_checked_at": 1797052237.69866,
+   "last_checked_tick": 25401,
+   "last_checked_at": 1797052837.734266,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -644,8 +650,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 25400,
-   "last_checked_at": 1797052545.5671,
+   "last_checked_tick": 25401,
+   "last_checked_at": 1797052837.734266,
    "fail_streak": 0
   },
   "site_ek": {
@@ -882,12 +888,12 @@
     "story-1796901241"
    ],
    "baselined": true,
-   "last_checked_tick": 25399,
-   "last_checked_at": 1797052237.69866,
+   "last_checked_tick": 25401,
+   "last_checked_at": 1797052837.734266,
    "fail_streak": 0
   }
  },
- "tick": 25400,
+ "tick": 25401,
  "last_sweep_hour": "2026-12-12T05",
  "ig_anon_proxies": [
   {
@@ -902,13 +908,13 @@
   },
   {
    "proxy": "165.101.43.181:8080",
-   "ok_at": 1797051655.5013978,
-   "fails": 1
+   "ok_at": 1797052859.1967123,
+   "fails": 0
   },
   {
    "proxy": "131.221.43.249:8080",
    "ok_at": 1797052256.292865,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "103.67.80.153:8080",
