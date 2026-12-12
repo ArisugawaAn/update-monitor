@@ -275,8 +275,8 @@
     "2131314845001945187"
    ],
    "baselined": true,
-   "last_checked_tick": 25452,
-   "last_checked_at": 1797068137.861317,
+   "last_checked_tick": 25453,
+   "last_checked_at": 1797068448.971446,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -336,8 +336,8 @@
     "Ao3mONUuqZU"
    ],
    "baselined": true,
-   "last_checked_tick": 25451,
-   "last_checked_at": 1797067839.46832,
+   "last_checked_tick": 25453,
+   "last_checked_at": 1797068448.971446,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -360,8 +360,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 25451,
-   "last_checked_at": 1797067839.46832,
+   "last_checked_tick": 25453,
+   "last_checked_at": 1797068448.971446,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -411,8 +411,8 @@
     "count-27"
    ],
    "baselined": true,
-   "last_checked_tick": 25451,
-   "last_checked_at": 1797067839.46832,
+   "last_checked_tick": 25453,
+   "last_checked_at": 1797068448.971446,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -650,8 +650,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 25452,
-   "last_checked_at": 1797068137.861317,
+   "last_checked_tick": 25453,
+   "last_checked_at": 1797068448.971446,
    "fail_streak": 0
   },
   "site_ek": {
@@ -888,12 +888,12 @@
     "story-1796901241"
    ],
    "baselined": true,
-   "last_checked_tick": 25451,
-   "last_checked_at": 1797067839.46832,
+   "last_checked_tick": 25453,
+   "last_checked_at": 1797068448.971446,
    "fail_streak": 0
   }
  },
- "tick": 25452,
+ "tick": 25453,
  "last_sweep_hour": "2026-12-12T09",
  "ig_anon_proxies": [
   {
@@ -909,12 +909,12 @@
   {
    "proxy": "192.232.48.20:8181",
    "ok_at": 1797067879.210166,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "187.249.159.38:999",
-   "ok_at": 1797067248.3354187,
-   "fails": 1
+   "ok_at": 1797068461.5144238,
+   "fails": 0
   },
   {
    "proxy": "43.251.205.146:8080",
