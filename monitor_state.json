@@ -36,8 +36,8 @@
     "2a468046fb608c32"
    ],
    "baselined": true,
-   "last_checked_tick": 25713,
-   "last_checked_at": 1797146140.395348,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "ig_story": {
@@ -275,8 +275,8 @@
     "2131314845001945187"
    ],
    "baselined": true,
-   "last_checked_tick": 25715,
-   "last_checked_at": 1797146745.811965,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -336,8 +336,8 @@
     "Ao3mONUuqZU"
    ],
    "baselined": true,
-   "last_checked_tick": 25714,
-   "last_checked_at": 1797146450.768777,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -360,8 +360,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 25714,
-   "last_checked_at": 1797146450.768777,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -411,8 +411,8 @@
     "count-27"
    ],
    "baselined": true,
-   "last_checked_tick": 25714,
-   "last_checked_at": 1797146450.768777,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -435,8 +435,8 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 25713,
-   "last_checked_at": 1797146140.395348,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "x_hmnews_info": {
@@ -507,8 +507,8 @@
     "1966050883793543574"
    ],
    "baselined": true,
-   "last_checked_tick": 25713,
-   "last_checked_at": 1797146140.395348,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "x_elekashi_ofcl": {
@@ -650,8 +650,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 25715,
-   "last_checked_at": 1797146745.811965,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "site_ek": {
@@ -682,8 +682,8 @@
     "91ee995979bebb7b"
    ],
    "baselined": true,
-   "last_checked_tick": 25713,
-   "last_checked_at": 1797146140.395348,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -726,8 +726,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 25713,
-   "last_checked_at": 1797146140.395348,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -743,8 +743,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 25713,
-   "last_checked_at": 1797146140.395348,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   },
   "ig_post": {
@@ -888,38 +888,38 @@
     "story-1796901241"
    ],
    "baselined": true,
-   "last_checked_tick": 25714,
-   "last_checked_at": 1797146450.768777,
+   "last_checked_tick": 25716,
+   "last_checked_at": 1797147043.605133,
    "fail_streak": 0
   }
  },
- "tick": 25715,
+ "tick": 25716,
  "last_sweep_hour": "2026-12-13T07",
  "ig_anon_proxies": [
   {
    "proxy": "190.12.150.244:999",
    "ok_at": 1797146457.4745076,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "41.65.103.168:8080",
    "ok_at": 1797145270.59451,
-   "fails": 1
-  },
-  {
-   "proxy": "200.107.239.218:999",
-   "ok_at": 1797144084.8908525,
    "fails": 2
   },
   {
-   "proxy": "180.191.233.16:8085",
-   "ok_at": 1797144084.890855,
-   "fails": 2
+   "proxy": "188.132.150.51:8080",
+   "ok_at": 1797147094.2886195,
+   "fails": 0
   },
   {
-   "proxy": "45.179.200.37:999",
-   "ok_at": 1797144089.726128,
-   "fails": 2
+   "proxy": "186.148.47.254:999",
+   "ok_at": 1797147094.2886233,
+   "fails": 0
+  },
+  {
+   "proxy": "36.92.149.235:8080",
+   "ok_at": 1797147108.3070905,
+   "fails": 0
   }
  ],
  "ig_story_routes": {
