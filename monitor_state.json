@@ -283,8 +283,8 @@
     "2132484256979157107"
    ],
    "baselined": true,
-   "last_checked_tick": 26512,
-   "last_checked_at": 1797384944.405237,
+   "last_checked_tick": 26513,
+   "last_checked_at": 1797385243.452428,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -344,8 +344,8 @@
     "Ao3mONUuqZU"
    ],
    "baselined": true,
-   "last_checked_tick": 26511,
-   "last_checked_at": 1797384645.346275,
+   "last_checked_tick": 26513,
+   "last_checked_at": 1797385243.452428,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -368,8 +368,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 26511,
-   "last_checked_at": 1797384645.346275,
+   "last_checked_tick": 26513,
+   "last_checked_at": 1797385243.452428,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -421,8 +421,8 @@
     "count-28"
    ],
    "baselined": true,
-   "last_checked_tick": 26511,
-   "last_checked_at": 1797384645.346275,
+   "last_checked_tick": 26513,
+   "last_checked_at": 1797385243.452428,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -660,8 +660,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 26512,
-   "last_checked_at": 1797384944.405237,
+   "last_checked_tick": 26513,
+   "last_checked_at": 1797385243.452428,
    "fail_streak": 0
   },
   "site_ek": {
@@ -902,12 +902,12 @@
     "story-1797255634"
    ],
    "baselined": true,
-   "last_checked_tick": 26511,
-   "last_checked_at": 1797384645.346275,
+   "last_checked_tick": 26513,
+   "last_checked_at": 1797385243.452428,
    "fail_streak": 0
   }
  },
- "tick": 26512,
+ "tick": 26513,
  "last_sweep_hour": "2026-12-16T01",
  "ig_anon_proxies": [
   {
@@ -932,7 +932,7 @@
   },
   {
    "proxy": "103.181.255.202:8080",
-   "ok_at": 1797384673.427114,
+   "ok_at": 1797385259.804414,
    "fails": 0
   }
  ],
