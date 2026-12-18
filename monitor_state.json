@@ -38,8 +38,8 @@
     "bc9e927e99e395ba"
    ],
    "baselined": true,
-   "last_checked_tick": 27193,
-   "last_checked_at": 1797587147.523342,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "ig_story": {
@@ -283,8 +283,8 @@
     "2132484256979157107"
    ],
    "baselined": true,
-   "last_checked_tick": 27195,
-   "last_checked_at": 1797587748.858246,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -346,8 +346,8 @@
     "Eg9OOurjff8"
    ],
    "baselined": true,
-   "last_checked_tick": 27194,
-   "last_checked_at": 1797587448.886761,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -370,8 +370,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 27194,
-   "last_checked_at": 1797587448.886761,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -423,8 +423,8 @@
     "count-28"
    ],
    "baselined": true,
-   "last_checked_tick": 27194,
-   "last_checked_at": 1797587448.886761,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -447,8 +447,8 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 27193,
-   "last_checked_at": 1797587147.523342,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "x_hmnews_info": {
@@ -521,8 +521,8 @@
     "2133190202122518858"
    ],
    "baselined": true,
-   "last_checked_tick": 27193,
-   "last_checked_at": 1797587147.523342,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "x_elekashi_ofcl": {
@@ -664,8 +664,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 27195,
-   "last_checked_at": 1797587748.858246,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "site_ek": {
@@ -696,8 +696,8 @@
     "91ee995979bebb7b"
    ],
    "baselined": true,
-   "last_checked_tick": 27193,
-   "last_checked_at": 1797587147.523342,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -740,8 +740,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 27193,
-   "last_checked_at": 1797587147.523342,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -757,8 +757,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 27193,
-   "last_checked_at": 1797587147.523342,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   },
   "ig_post": {
@@ -910,38 +910,48 @@
     "story-1797505748"
    ],
    "baselined": true,
-   "last_checked_tick": 27194,
-   "last_checked_at": 1797587448.886761,
+   "last_checked_tick": 27196,
+   "last_checked_at": 1797588048.712308,
    "fail_streak": 0
   }
  },
- "tick": 27195,
- "last_sweep_hour": "2026-12-18T09",
+ "tick": 27196,
+ "last_sweep_hour": "2026-12-18T10",
  "ig_anon_proxies": [
   {
    "proxy": "200.110.106.86:999",
    "ok_at": 1797585706.0845323,
-   "fails": 1
-  },
-  {
-   "proxy": "41.33.173.84:8080",
-   "ok_at": 1797585071.3077056,
    "fails": 2
   },
   {
    "proxy": "190.12.150.244:999",
    "ok_at": 1797587467.5317323,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "38.194.251.246:999",
    "ok_at": 1797586297.6241055,
-   "fails": 1
+   "fails": 2
   },
   {
    "proxy": "45.174.76.182:999",
    "ok_at": 1797586856.5129278,
-   "fails": 1
+   "fails": 2
+  },
+  {
+   "proxy": "102.68.128.214:8080",
+   "ok_at": 1797588092.9164913,
+   "fails": 0
+  },
+  {
+   "proxy": "103.144.18.33:9000",
+   "ok_at": 1797588092.9164956,
+   "fails": 0
+  },
+  {
+   "proxy": "38.188.63.115:8081",
+   "ok_at": 1797588099.0701883,
+   "fails": 0
   }
  ],
  "ig_story_routes": {
