@@ -44,8 +44,8 @@
     "72f1dad548b8a079"
    ],
    "baselined": true,
-   "last_checked_tick": 27948,
-   "last_checked_at": 1797812126.119399,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "ig_story": {
@@ -301,8 +301,8 @@
     "2134580089673367963"
    ],
    "baselined": true,
-   "last_checked_tick": 27950,
-   "last_checked_at": 1797812721.862172,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -366,8 +366,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 27949,
-   "last_checked_at": 1797812434.307193,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -390,8 +390,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 27949,
-   "last_checked_at": 1797812434.307193,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -445,8 +445,8 @@
     "count-29"
    ],
    "baselined": true,
-   "last_checked_tick": 27949,
-   "last_checked_at": 1797812434.307193,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -469,8 +469,8 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 27948,
-   "last_checked_at": 1797812126.119399,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "x_hmnews_info": {
@@ -543,8 +543,8 @@
     "2133190202122518858"
    ],
    "baselined": true,
-   "last_checked_tick": 27948,
-   "last_checked_at": 1797812126.119399,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "x_elekashi_ofcl": {
@@ -686,8 +686,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 27950,
-   "last_checked_at": 1797812721.862172,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "site_ek": {
@@ -718,8 +718,8 @@
     "91ee995979bebb7b"
    ],
    "baselined": true,
-   "last_checked_tick": 27948,
-   "last_checked_at": 1797812126.119399,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -762,8 +762,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 27948,
-   "last_checked_at": 1797812126.119399,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -779,8 +779,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 27948,
-   "last_checked_at": 1797812126.119399,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   },
   "ig_post": {
@@ -940,38 +940,38 @@
     "story-1797692995"
    ],
    "baselined": true,
-   "last_checked_tick": 27949,
-   "last_checked_at": 1797812434.307193,
+   "last_checked_tick": 27951,
+   "last_checked_at": 1797813018.939911,
    "fail_streak": 0
   }
  },
- "tick": 27950,
+ "tick": 27951,
  "last_sweep_hour": "2026-12-21T00",
  "ig_anon_proxies": [
   {
    "proxy": "203.150.128.7:8080",
    "ok_at": 1797812469.4863284,
-   "fails": 0
-  },
-  {
-   "proxy": "103.90.67.44:8087",
-   "ok_at": 1797809733.764806,
-   "fails": 2
+   "fails": 1
   },
   {
    "proxy": "177.130.25.76:8080",
    "ok_at": 1797811834.2959414,
-   "fails": 1
-  },
-  {
-   "proxy": "45.174.94.72:8087",
-   "ok_at": 1797810364.3173478,
    "fails": 2
   },
   {
-   "proxy": "58.69.114.117:5050",
-   "ok_at": 1797810932.7696745,
-   "fails": 2
+   "proxy": "181.114.62.1:8085",
+   "ok_at": 1797813054.8060353,
+   "fails": 0
+  },
+  {
+   "proxy": "154.73.28.173:8080",
+   "ok_at": 1797813054.8060377,
+   "fails": 0
+  },
+  {
+   "proxy": "157.15.116.26:8082",
+   "ok_at": 1797813060.6031375,
+   "fails": 0
   }
  ],
  "ig_story_routes": {
