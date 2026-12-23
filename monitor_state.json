@@ -243,7 +243,8 @@
     "2134260808175796685",
     "2134580089673367963",
     "2135312947916550386",
-    "2135589368765309314"
+    "2135589368765309314",
+    "2135711455672762633"
    ],
    "notified": [
     "2100887565540974636",
@@ -304,11 +305,12 @@
     "2134260808175796685",
     "2134580089673367963",
     "2135312947916550386",
-    "2135589368765309314"
+    "2135589368765309314",
+    "2135711455672762633"
    ],
    "baselined": true,
-   "last_checked_tick": 28676,
-   "last_checked_at": 1798028121.476894,
+   "last_checked_tick": 28677,
+   "last_checked_at": 1798028421.980116,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -372,8 +374,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 28675,
-   "last_checked_at": 1798027841.147769,
+   "last_checked_tick": 28677,
+   "last_checked_at": 1798028421.980116,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -396,8 +398,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 28675,
-   "last_checked_at": 1798027841.147769,
+   "last_checked_tick": 28677,
+   "last_checked_at": 1798028421.980116,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -451,8 +453,8 @@
     "count-29"
    ],
    "baselined": true,
-   "last_checked_tick": 28675,
-   "last_checked_at": 1798027841.147769,
+   "last_checked_tick": 28677,
+   "last_checked_at": 1798028421.980116,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -692,8 +694,8 @@
     "2113153129428754695"
    ],
    "baselined": true,
-   "last_checked_tick": 28676,
-   "last_checked_at": 1798028121.476894,
+   "last_checked_tick": 28677,
+   "last_checked_at": 1798028421.980116,
    "fail_streak": 0
   },
   "site_ek": {
@@ -950,37 +952,32 @@
     "story-1798024997"
    ],
    "baselined": true,
-   "last_checked_tick": 28675,
-   "last_checked_at": 1798027841.147769,
+   "last_checked_tick": 28677,
+   "last_checked_at": 1798028421.980116,
    "fail_streak": 0
   }
  },
- "tick": 28676,
+ "tick": 28677,
  "last_sweep_hour": "2026-12-23T12",
  "ig_anon_proxies": [
   {
    "proxy": "42.62.177.58:8080",
-   "ok_at": 1798016472.405481,
-   "fails": 2
+   "ok_at": 1798028456.502179,
+   "fails": 0
   },
   {
    "proxy": "190.12.150.244:999",
    "ok_at": 1798027852.404414,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "45.174.168.3:999",
    "ok_at": 1798024274.6852636,
-   "fails": 1
+   "fails": 2
   },
   {
    "proxy": "45.229.17.94:999",
    "ok_at": 1798024837.7982752,
-   "fails": 1
-  },
-  {
-   "proxy": "195.62.50.236:8080",
-   "ok_at": 1798024283.2216601,
    "fails": 2
   }
  ],
