@@ -317,8 +317,8 @@
     "2135742393010045209"
    ],
    "baselined": true,
-   "last_checked_tick": 29189,
-   "last_checked_at": 1798180574.167384,
+   "last_checked_tick": 29190,
+   "last_checked_at": 1798180873.244051,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -382,8 +382,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 29188,
-   "last_checked_at": 1798180286.16819,
+   "last_checked_tick": 29190,
+   "last_checked_at": 1798180873.244051,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -406,8 +406,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 29188,
-   "last_checked_at": 1798180286.16819,
+   "last_checked_tick": 29190,
+   "last_checked_at": 1798180873.244051,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -461,8 +461,8 @@
     "count-29"
    ],
    "baselined": true,
-   "last_checked_tick": 29188,
-   "last_checked_at": 1798180286.16819,
+   "last_checked_tick": 29190,
+   "last_checked_at": 1798180873.244051,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -704,8 +704,8 @@
     "2135743498112684336"
    ],
    "baselined": true,
-   "last_checked_tick": 29189,
-   "last_checked_at": 1798180574.167384,
+   "last_checked_tick": 29190,
+   "last_checked_at": 1798180873.244051,
    "fail_streak": 0
   },
   "site_ek": {
@@ -968,12 +968,12 @@
     "story-1798169042"
    ],
    "baselined": true,
-   "last_checked_tick": 29188,
-   "last_checked_at": 1798180286.16819,
+   "last_checked_tick": 29190,
+   "last_checked_at": 1798180873.244051,
    "fail_streak": 0
   }
  },
- "tick": 29189,
+ "tick": 29190,
  "last_sweep_hour": "2026-12-25T06",
  "ig_anon_proxies": [
   {
@@ -984,7 +984,7 @@
   {
    "proxy": "38.76.138.129:999",
    "ok_at": 1798180290.9028182,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "38.19.42.177:999",
@@ -1003,8 +1003,8 @@
   },
   {
    "proxy": "204.199.201.133:999",
-   "ok_at": 1798179082.69936,
-   "fails": 1
+   "ok_at": 1798180884.3892639,
+   "fails": 0
   },
   {
    "proxy": "193.181.35.215:8118",
