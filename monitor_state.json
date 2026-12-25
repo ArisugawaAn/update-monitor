@@ -317,8 +317,8 @@
     "2135742393010045209"
    ],
    "baselined": true,
-   "last_checked_tick": 29288,
-   "last_checked_at": 1798209987.212503,
+   "last_checked_tick": 29289,
+   "last_checked_at": 1798210277.859256,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -382,8 +382,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 29287,
-   "last_checked_at": 1798209676.690284,
+   "last_checked_tick": 29289,
+   "last_checked_at": 1798210277.859256,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -406,8 +406,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 29287,
-   "last_checked_at": 1798209676.690284,
+   "last_checked_tick": 29289,
+   "last_checked_at": 1798210277.859256,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -461,8 +461,8 @@
     "count-29"
    ],
    "baselined": true,
-   "last_checked_tick": 29287,
-   "last_checked_at": 1798209676.690284,
+   "last_checked_tick": 29289,
+   "last_checked_at": 1798210277.859256,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -704,8 +704,8 @@
     "2135743498112684336"
    ],
    "baselined": true,
-   "last_checked_tick": 29288,
-   "last_checked_at": 1798209987.212503,
+   "last_checked_tick": 29289,
+   "last_checked_at": 1798210277.859256,
    "fail_streak": 0
   },
   "site_ek": {
@@ -974,12 +974,12 @@
     "story-1798202666"
    ],
    "baselined": true,
-   "last_checked_tick": 29287,
-   "last_checked_at": 1798209676.690284,
+   "last_checked_tick": 29289,
+   "last_checked_at": 1798210277.859256,
    "fail_streak": 0
   }
  },
- "tick": 29288,
+ "tick": 29289,
  "last_sweep_hour": "2026-12-25T14",
  "ig_anon_proxies": [
   {
@@ -999,13 +999,13 @@
   },
   {
    "proxy": "37.230.57.128:999",
-   "ok_at": 1798208499.449346,
-   "fails": 1
+   "ok_at": 1798210293.0618916,
+   "fails": 0
   },
   {
    "proxy": "177.12.140.107:8080",
    "ok_at": 1798209688.3392813,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "181.205.178.179:8080",
