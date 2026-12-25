@@ -317,8 +317,8 @@
     "2135742393010045209"
    ],
    "baselined": true,
-   "last_checked_tick": 29232,
-   "last_checked_at": 1798193172.134195,
+   "last_checked_tick": 29233,
+   "last_checked_at": 1798193485.973156,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -382,8 +382,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 29231,
-   "last_checked_at": 1798192877.108659,
+   "last_checked_tick": 29233,
+   "last_checked_at": 1798193485.973156,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -406,8 +406,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 29231,
-   "last_checked_at": 1798192877.108659,
+   "last_checked_tick": 29233,
+   "last_checked_at": 1798193485.973156,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -461,8 +461,8 @@
     "count-29"
    ],
    "baselined": true,
-   "last_checked_tick": 29231,
-   "last_checked_at": 1798192877.108659,
+   "last_checked_tick": 29233,
+   "last_checked_at": 1798193485.973156,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -704,8 +704,8 @@
     "2135743498112684336"
    ],
    "baselined": true,
-   "last_checked_tick": 29232,
-   "last_checked_at": 1798193172.134195,
+   "last_checked_tick": 29233,
+   "last_checked_at": 1798193485.973156,
    "fail_streak": 0
   },
   "site_ek": {
@@ -970,12 +970,12 @@
     "story-1798185730"
    ],
    "baselined": true,
-   "last_checked_tick": 29231,
-   "last_checked_at": 1798192877.108659,
+   "last_checked_tick": 29233,
+   "last_checked_at": 1798193485.973156,
    "fail_streak": 0
   }
  },
- "tick": 29232,
+ "tick": 29233,
  "last_sweep_hour": "2026-12-25T10",
  "ig_anon_proxies": [
   {
@@ -990,13 +990,13 @@
   },
   {
    "proxy": "190.104.35.30:8081",
-   "ok_at": 1798192303.3476017,
-   "fails": 1
+   "ok_at": 1798193500.741294,
+   "fails": 0
   },
   {
    "proxy": "190.12.95.170:47029",
    "ok_at": 1798192903.427155,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "165.225.120.36:10012",
