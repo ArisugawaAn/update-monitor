@@ -50,8 +50,8 @@
     "2311352975c6f111"
    ],
    "baselined": true,
-   "last_checked_tick": 29972,
-   "last_checked_at": 1798413382.527209,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "ig_story": {
@@ -359,8 +359,8 @@
     "2137125050444816757"
    ],
    "baselined": true,
-   "last_checked_tick": 29974,
-   "last_checked_at": 1798413977.950645,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -424,8 +424,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 29973,
-   "last_checked_at": 1798413673.938164,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -448,8 +448,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 29973,
-   "last_checked_at": 1798413673.938164,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -507,8 +507,8 @@
     "count-32"
    ],
    "baselined": true,
-   "last_checked_tick": 29973,
-   "last_checked_at": 1798413673.938164,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -531,8 +531,8 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 29972,
-   "last_checked_at": 1798413382.527209,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "x_hmnews_info": {
@@ -605,8 +605,8 @@
     "2133190202122518858"
    ],
    "baselined": true,
-   "last_checked_tick": 29972,
-   "last_checked_at": 1798413382.527209,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "x_elekashi_ofcl": {
@@ -798,8 +798,8 @@
     "1962762584496709901"
    ],
    "baselined": true,
-   "last_checked_tick": 29974,
-   "last_checked_at": 1798413977.950645,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "site_ek": {
@@ -832,8 +832,8 @@
     "e3f848e860710f7c"
    ],
    "baselined": true,
-   "last_checked_tick": 29972,
-   "last_checked_at": 1798413382.527209,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -876,8 +876,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 29972,
-   "last_checked_at": 1798413382.527209,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -893,8 +893,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 29972,
-   "last_checked_at": 1798413382.527209,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   },
   "ig_post": {
@@ -1076,37 +1076,47 @@
     "story-1798282675"
    ],
    "baselined": true,
-   "last_checked_tick": 29973,
-   "last_checked_at": 1798413673.938164,
+   "last_checked_tick": 29975,
+   "last_checked_at": 1798414276.838107,
    "fail_streak": 0
   }
  },
- "tick": 29974,
+ "tick": 29975,
  "last_sweep_hour": "2026-12-27T23",
  "ig_anon_proxies": [
   {
    "proxy": "181.67.114.147:999",
    "ok_at": 1798412535.4113703,
-   "fails": 1
-  },
-  {
-   "proxy": "103.178.3.137:8818",
-   "ok_at": 1798411903.203612,
    "fails": 2
   },
   {
    "proxy": "203.114.227.129:8080",
    "ok_at": 1798413115.3765092,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "103.190.170.111:8080",
    "ok_at": 1798413115.3765137,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "103.171.241.18:1000",
    "ok_at": 1798413686.5801167,
+   "fails": 1
+  },
+  {
+   "proxy": "38.51.220.111:999",
+   "ok_at": 1798414310.999577,
+   "fails": 0
+  },
+  {
+   "proxy": "203.175.127.240:8080",
+   "ok_at": 1798414310.9995797,
+   "fails": 0
+  },
+  {
+   "proxy": "27.72.244.228:8080",
+   "ok_at": 1798414318.46554,
    "fails": 0
   }
  ],
