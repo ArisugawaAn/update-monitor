@@ -357,9 +357,9 @@
     "2136688518881776010"
    ],
    "baselined": true,
-   "last_checked_tick": 29708,
-   "last_checked_at": 1798334475.456758,
-   "fail_streak": 1
+   "last_checked_tick": 29709,
+   "last_checked_at": 1798334776.414677,
+   "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
    "seen": [
@@ -792,8 +792,8 @@
     "1962762584496709901"
    ],
    "baselined": true,
-   "last_checked_tick": 29708,
-   "last_checked_at": 1798334475.456758,
+   "last_checked_tick": 29709,
+   "last_checked_at": 1798334776.414677,
    "fail_streak": 0
   },
   "site_ek": {
@@ -1075,7 +1075,7 @@
    "fail_streak": 0
   }
  },
- "tick": 29708,
+ "tick": 29709,
  "last_sweep_hour": "2026-12-27T01",
  "ig_anon_proxies": [
   {
