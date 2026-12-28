@@ -67,6 +67,8 @@ jobs:
           NOTIFY_TITLE_PREFIX: ${{ secrets.NOTIFY_TITLE_PREFIX }}
           IG_POST_SESSION_JSON: ${{ secrets.IG_POST_SESSION_JSON }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          EKDB_DISPATCH_URL: ${{ secrets.EKDB_DISPATCH_URL }}  
+          EKDB_MONITOR_TOKEN: ${{ secrets.EKDB_MONITOR_TOKEN }}
         run: python -m monitor.main --test-email
 
       - name: Commit state
