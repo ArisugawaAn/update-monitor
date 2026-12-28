@@ -359,8 +359,8 @@
     "2137125050444816757"
    ],
    "baselined": true,
-   "last_checked_tick": 30000,
-   "last_checked_at": 1798421781.975548,
+   "last_checked_tick": 30001,
+   "last_checked_at": 1798422076.186929,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -424,8 +424,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 29999,
-   "last_checked_at": 1798421475.297452,
+   "last_checked_tick": 30001,
+   "last_checked_at": 1798422076.186929,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -448,8 +448,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 29999,
-   "last_checked_at": 1798421475.297452,
+   "last_checked_tick": 30001,
+   "last_checked_at": 1798422076.186929,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -507,8 +507,8 @@
     "count-32"
    ],
    "baselined": true,
-   "last_checked_tick": 29999,
-   "last_checked_at": 1798421475.297452,
+   "last_checked_tick": 30001,
+   "last_checked_at": 1798422076.186929,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -798,8 +798,8 @@
     "1962762584496709901"
    ],
    "baselined": true,
-   "last_checked_tick": 30000,
-   "last_checked_at": 1798421781.975548,
+   "last_checked_tick": 30001,
+   "last_checked_at": 1798422076.186929,
    "fail_streak": 0
   },
   "site_ek": {
@@ -1076,33 +1076,28 @@
     "story-1798282675"
    ],
    "baselined": true,
-   "last_checked_tick": 29999,
-   "last_checked_at": 1798421475.297452,
+   "last_checked_tick": 30001,
+   "last_checked_at": 1798422076.186929,
    "fail_streak": 0
   }
  },
- "tick": 30000,
+ "tick": 30001,
  "last_sweep_hour": "2026-12-28T01",
  "ig_anon_proxies": [
   {
    "proxy": "181.67.114.147:999",
-   "ok_at": 1798412535.4113703,
-   "fails": 2
+   "ok_at": 1798422103.547735,
+   "fails": 0
   },
   {
    "proxy": "203.114.227.129:8080",
    "ok_at": 1798420887.6635027,
-   "fails": 1
-  },
-  {
-   "proxy": "38.51.220.111:999",
-   "ok_at": 1798417883.9858334,
    "fails": 2
   },
   {
    "proxy": "203.175.127.240:8080",
    "ok_at": 1798421495.2251322,
-   "fails": 0
+   "fails": 1
   }
  ],
  "ig_story_routes": {
