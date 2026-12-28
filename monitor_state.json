@@ -50,8 +50,8 @@
     "2311352975c6f111"
    ],
    "baselined": true,
-   "last_checked_tick": 30098,
-   "last_checked_at": 1798451184.292165,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "ig_story": {
@@ -359,8 +359,8 @@
     "2137125050444816757"
    ],
    "baselined": true,
-   "last_checked_tick": 30100,
-   "last_checked_at": 1798451775.365227,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -424,8 +424,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 30099,
-   "last_checked_at": 1798451489.904068,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -448,8 +448,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 30099,
-   "last_checked_at": 1798451489.904068,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -507,8 +507,8 @@
     "count-32"
    ],
    "baselined": true,
-   "last_checked_tick": 30099,
-   "last_checked_at": 1798451489.904068,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -531,8 +531,8 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 30098,
-   "last_checked_at": 1798451184.292165,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "x_hmnews_info": {
@@ -605,8 +605,8 @@
     "2133190202122518858"
    ],
    "baselined": true,
-   "last_checked_tick": 30098,
-   "last_checked_at": 1798451184.292165,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "x_elekashi_ofcl": {
@@ -798,8 +798,8 @@
     "1962762584496709901"
    ],
    "baselined": true,
-   "last_checked_tick": 30100,
-   "last_checked_at": 1798451775.365227,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "site_ek": {
@@ -832,8 +832,8 @@
     "e3f848e860710f7c"
    ],
    "baselined": true,
-   "last_checked_tick": 30098,
-   "last_checked_at": 1798451184.292165,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -876,8 +876,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 30098,
-   "last_checked_at": 1798451184.292165,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -893,8 +893,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 30098,
-   "last_checked_at": 1798451184.292165,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   },
   "ig_post": {
@@ -1076,13 +1076,13 @@
     "story-1798282675"
    ],
    "baselined": true,
-   "last_checked_tick": 30099,
-   "last_checked_at": 1798451489.904068,
+   "last_checked_tick": 30101,
+   "last_checked_at": 1798452076.56277,
    "fail_streak": 0
   }
  },
- "tick": 30100,
- "last_sweep_hour": "2026-12-28T09",
+ "tick": 30101,
+ "last_sweep_hour": "2026-12-28T10",
  "ig_anon_proxies": [
   {
    "proxy": "108.208.233.227:3128",
@@ -1091,33 +1091,23 @@
   },
   {
    "proxy": "103.175.236.180:8382",
-   "ok_at": 1798435312.1812425,
-   "fails": 2
+   "ok_at": 1798452111.479784,
+   "fails": 0
   },
   {
    "proxy": "103.147.134.97:8082",
    "ok_at": 1798450294.9110408,
-   "fails": 1
-  },
-  {
-   "proxy": "45.6.224.76:1256",
-   "ok_at": 1798445483.2441962,
    "fails": 2
   },
   {
    "proxy": "45.189.117.198:999",
    "ok_at": 1798447920.7776203,
-   "fails": 1
+   "fails": 2
   },
   {
    "proxy": "1.4.195.14:8080",
    "ok_at": 1798451499.8051965,
-   "fails": 0
-  },
-  {
-   "proxy": "103.81.65.74:8585",
-   "ok_at": 1798449698.227155,
-   "fails": 2
+   "fails": 1
   }
  ],
  "ig_story_routes": {
