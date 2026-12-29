@@ -361,8 +361,8 @@
     "2137125050444816757"
    ],
    "baselined": true,
-   "last_checked_tick": 30354,
-   "last_checked_at": 1798528540.651177,
+   "last_checked_tick": 30355,
+   "last_checked_at": 1798528853.748909,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -426,8 +426,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 30353,
-   "last_checked_at": 1798528243.186383,
+   "last_checked_tick": 30355,
+   "last_checked_at": 1798528853.748909,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -450,8 +450,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 30353,
-   "last_checked_at": 1798528243.186383,
+   "last_checked_tick": 30355,
+   "last_checked_at": 1798528853.748909,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -509,8 +509,8 @@
     "count-32"
    ],
    "baselined": true,
-   "last_checked_tick": 30353,
-   "last_checked_at": 1798528243.186383,
+   "last_checked_tick": 30355,
+   "last_checked_at": 1798528853.748909,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -800,8 +800,8 @@
     "1962762584496709901"
    ],
    "baselined": true,
-   "last_checked_tick": 30354,
-   "last_checked_at": 1798528540.651177,
+   "last_checked_tick": 30355,
+   "last_checked_at": 1798528853.748909,
    "fail_streak": 0
   },
   "site_ek": {
@@ -1078,12 +1078,12 @@
     "story-1798282675"
    ],
    "baselined": true,
-   "last_checked_tick": 30353,
-   "last_checked_at": 1798528243.186383,
+   "last_checked_tick": 30355,
+   "last_checked_at": 1798528853.748909,
    "fail_streak": 0
   }
  },
- "tick": 30354,
+ "tick": 30355,
  "last_sweep_hour": "2026-12-29T07",
  "ig_anon_proxies": [
   {
@@ -1099,12 +1099,12 @@
   {
    "proxy": "124.121.204.9:8080",
    "ok_at": 1798528259.9989483,
-   "fails": 0
+   "fails": 1
   },
   {
    "proxy": "103.122.64.74:8080",
-   "ok_at": 1798527647.0017846,
-   "fails": 1
+   "ok_at": 1798528868.114767,
+   "fails": 0
   },
   {
    "proxy": "89.42.71.98:8097",
