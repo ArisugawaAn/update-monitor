@@ -69,24 +69,26 @@ X_USERS = [  # 按优先级排列：主号在前；每个账号 = 独立 source�
 X_USER = X_USERS[0]  # 兼容保留：旧单账号入口默认主号
 X_UA = "Feedfetcher-Google; (+http://www.google.com/feedfetcher.html)"
 X_MIRRORS = [  # 镜像池；与 X_FEEDS 按族交错尝试，遇到第一个通过校验的就停止
-    # 2026-08 X Corp 对 Nitter 项目发 C&D → 公共 nitter 实例大面积死亡。
-    # Teapawt（nitter 兼容替代项目）6 个域名：2026-11-30 ~ 12-10 实测稳定返回最新
-    # 时间线。2026-12-10 起该站因流量激增开启全站 Cloudflare 人工校验（anti-DDoS，
-    # "until it drops back to normal"）——脚本无法也不应绕过，候选失败就换下一家；
-    # 校验解除后它排在最前，自动恢复。
-    # 其后是真正的 nitter 实例（非同族兜底，多数时间被 X 限流/防护墙拦住，只在
-    # 前面全灭时才轮到）。已剔除 goyimx.com（RSS 是 100 条 2019–2025 的历史推文，
-    # 不是时间线；2026-12-11 曾让监控"假成功"并触发旧消息轰炸）和 nitter.jaydenha.uk
-    # （2026-11-30 起对脚本始终 403）。需定期复核此表。
+    # 2026-08 X Corp 对 Nitter 项目发 C&D → 公共 nitter 实例大面积死亡。现役池 =
+    # Teapawt（nitter 兼容替代项目）全部 7 个域名，均在运营方公开允许抓取的名单
+    # 内（d420.net："Scraping is allowed on nitter.cf, nitter.gq, xitter.cf,
+    # xitter.gq, teapaw.org, teapawt.net, teapawt.org"）；实测返回 ~20-23 条的
+    # 正常时间线。Teapawt 偶发限流/人工校验时本源如实失败并报警，恢复后自动回来。
+    # 已剔除（均为产生过历史内容垃圾 feed 或对脚本长期拒绝服务的域名）：
+    #   goyimx.com — RSS 是 100 条 2019–2025 的历史推文（2026-12-11 假成功事故）
+    #   nitter.jaydenha.uk — 2026-11-30 起对脚本始终 403
+    #   nitter.netbub.com / ruf.st / nitter.private.coffee — 2026-12-26、12-29
+    #     半夜旧推文刷屏的来源：能应答时返回 ~123 条的"深历史"feed（账号数年前
+    #     的旧推文 + 最新推文混在一起，恰好也含近期推文所以过了时间线校验）。
+    #     从未贡献过任何一条正常通知。运营方非 teapawt 族且要求先征得同意。
+    # 需定期复核此表。
     "https://teapaw.org",
     "https://teapawt.net",
     "https://teapawt.org",
     "https://nitter.gq",
     "https://xitter.cf",
     "https://xitter.gq",
-    "https://nitter.netbub.com",
-    "https://ruf.st",
-    "https://nitter.private.coffee",
+    "https://nitter.cf",
 ]
 # 与镜像池不同族的独立来源（整条 URL 模板，{handle} 占位）。各家出故障的原因和
 # 恢复的时间都不同，所以交错重试。FxEmbed：开源 Cloudflare Worker，官方支持的
@@ -273,13 +275,14 @@ def in_quiet_hours_jst(key: str, now_ts: float) -> bool:
 # 时间含义：5 分钟源 6 轮 ≈ 30 分钟；10 分钟源 ≈ 60 分钟；15 分钟源 ≈ 90 分钟。
 ALERT_THRESHOLD = 6
 
-# ---- 批量过期内容拦截（2026-12-12） ----------------------------------------
-# 数据源一次吐出一批"没见过但发布时间很旧"的条目（镜像站返回历史内容的典型
-# 症状）→ 不逐条发邮件，只发一封异常邮件（列出全部条目供核对）。历史统计：
-# 正常每轮每源最多新增 2 条，≥5 条且含旧内容只会是数据源异常。
-# 触发条件：单轮新内容 ≥ BURST_MIN 条，把其中发布时间早于 BURST_STALE_HOURS
-# 小时的拦下。条数不足/时间较新/无发布时间的条目照常通知——平时零触发、零请求。
-BURST_MIN = 5
+# ---- 过期内容拦截（2026-12-12 加，12-29 去掉条数门槛） ----------------------
+# 数据源吐出"没见过但发布时间很旧"的条目（镜像站返回历史内容的典型症状）→
+# 不逐条发邮件，只发一封异常邮件（列出全部条目供核对）。不分批量大小：
+# 2026-12-26/29 半夜事故里 3 条一批的旧推文钻过原 ≥5 条的门槛被逐条发出。
+# 正常时间线的新推文只会是几分钟前的，不会触发；X 源停摆恢复后补上的
+# 真漏推文也走这封异常邮件（内容含链接，仍能收到，只是换了形态）。
+# 发布时间早于 BURST_STALE_HOURS 小时的拦下；时间较新/无发布时间的照常通知。
+# 只读内存里已有的发布时间，平时零触发、零请求。
 BURST_STALE_HOURS = 24
 
 

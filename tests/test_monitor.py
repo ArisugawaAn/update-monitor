@@ -542,12 +542,25 @@ def test_x_fxembed_feed_end_to_end(monkeypatch):
 
 
 def test_x_pool_excludes_history_dump_mirror():
-    """goyimx.com 的 RSS 是历史合集（2026-12-11 事故），不得回到候选池。"""
+    """产生过历史内容垃圾 feed / 对脚本长期拒绝服务的域名，不得回到候选池。"""
     from monitor import config
-    assert "goyimx.com" not in " ".join(config.X_MIRRORS)
-    assert "nitter.jaydenha.uk" not in " ".join(config.X_MIRRORS)   # 对脚本始终 403
+    pool = " ".join(config.X_MIRRORS)
+    assert "goyimx.com" not in pool            # 100 条 2019–2025 历史推文（12-11 事故）
+    assert "nitter.jaydenha.uk" not in pool    # 对脚本始终 403
+    for m in ("nitter.netbub.com", "ruf.st", "nitter.private.coffee"):
+        # ~123 条深历史 feed（12-26/29 半夜旧推文刷屏来源），从未贡献过正常通知
+        assert m not in pool, f"{m} 是深历史镜像，回池会复发旧推文刷屏"
     assert len(config.X_MIRRORS) == len(set(config.X_MIRRORS))       # 无重复
     assert all(m.startswith("https://") and not m.endswith("/") for m in config.X_MIRRORS)
+
+
+def test_x_pool_all_endorsed_by_teapawt_operator():
+    """池内镜像全部来自 teapawt 运营方公开允许抓取的 7 域名名单（d420.net）。"""
+    from monitor import config
+    endorsed = {"teapaw.org", "teapawt.net", "teapawt.org", "nitter.gq",
+                "xitter.cf", "xitter.gq", "nitter.cf"}
+    for m in config.X_MIRRORS:
+        assert m.removeprefix("https://") in endorsed, f"{m} 不在运营方允许名单内"
 
 
 # ---------------- 批量过期内容拦截（2026-12-12） ----------------
@@ -602,11 +615,24 @@ def test_recent_batch_notifies_normally(monkeypatch):
     assert "拦截" not in summary[0][1]
 
 
-def test_small_stale_batch_notifies_normally(monkeypatch):
-    """条数没到 BURST_MIN：不触发，行为与改动前一致。"""
+def test_small_stale_batch_also_guarded(monkeypatch):
+    """过期拦截不分批量大小：3 条一批的旧推文（2026-12-29 事故形态）也只发一封
+    异常邮件，不再逐条发（原 ≥5 条门槛钻空子的洞）。"""
     few = [_bu(str(i), 24 * 400) for i in range(3)]
-    sent, alerts, _ = _run_round(monkeypatch, "x", few, 101, _baselined("x", 100))
-    assert sent == few and alerts == []
+    state = _baselined("x", 100)
+    sent, alerts, summary = _run_round(monkeypatch, "x", few, 101, state)
+    assert sent == [] and len(alerts) == 1 and "3 条过期内容" in alerts[0][0]
+    assert all(u.url in alerts[0][1] for u in few)
+    assert set(state["sources"]["x"]["seen"]) == {u.external_id for u in few}  # 已登记
+    assert "拦截" in summary[0][1]
+
+
+def test_single_stale_item_also_guarded(monkeypatch):
+    """单条旧推文（2026-12-26 05:26 事故形态：1 条 2023 年的旧推文被逐条发了）：
+    同样进异常邮件。正常时间线不会出现这种情况，只有镜像异常才会。"""
+    one = _bu("1706957479643594806", 24 * 400)
+    sent, alerts, _ = _run_round(monkeypatch, "x", [one], 101, _baselined("x", 100))
+    assert sent == [] and len(alerts) == 1 and "1 条过期内容" in alerts[0][0]
 
 
 def test_mixed_batch_keeps_fresh_items(monkeypatch):

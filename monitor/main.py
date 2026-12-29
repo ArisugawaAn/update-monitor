@@ -33,10 +33,11 @@ def build_sources() -> list:
 
 
 def _stale_burst(key: str, updates: list, now_ts: float) -> list:
-    """批量过期内容（拦截对象）：单轮新内容达到 config.BURST_MIN 条时，才把其中
-    发布时间早于 BURST_STALE_HOURS 小时的挑出来。平时每轮 0–2 条 → 直接返回
-    []，不做任何时间比较；只读内存里已有的发布时间，零网络请求。"""
-    if len(updates) < config.BURST_MIN or not config.burst_guard_enabled(key):
+    """过期内容（拦截对象）：把新内容中发布时间早于 BURST_STALE_HOURS 小时的
+    挑出来，不分批量大小（2026-12-29 前 ≥5 条才拦，3 条一批的旧推文钻过门槛
+    被逐条发了）。正常时间线的新推文只会是几分钟前的 → 平时直接返回 []；
+    只读内存里已有的发布时间，零网络请求。"""
+    if not updates or not config.burst_guard_enabled(key):
         return []
     cutoff = now_ts - config.BURST_STALE_HOURS * 3600
     return [u for u in updates
@@ -70,8 +71,8 @@ def run_once(sources: list, state: dict, counters: dict, disabled: set,
     失败冷却：仅 config.COOLDOWN_SOURCES 内的源（当前 = ig_post）失败后本源跳过
     N 轮（限流类失败更久），期间不发请求、不计成功/失败、其他源完全不受影响；
     检查恢复成功后自动解除冷却并重新武装报警（与 ig_story 的 checkpoint 同构）。
-    批量过期内容拦截：X 源单轮新增 ≥ config.BURST_MIN 条且发布时间很旧 → 不逐条
-    通知、不推 ekdb，只发一封异常邮件（_stale_burst；平时零触发、零请求）。
+    过期内容拦截：X 源新内容发布时间很旧（>BURST_STALE_HOURS，不分批量大小）→
+    不逐条通知、不推 ekdb，只发一封异常邮件（_stale_burst；平时零触发、零请求）。
     counters 参数保留兼容（本地调试可读），实际以 state 为准。
     """
     summary: list[tuple[str, str]] = []
@@ -186,8 +187,8 @@ def run_once(sources: list, state: dict, counters: dict, disabled: set,
                 dead_note = f" [⚠ 失效已接管: {'、'.join(t for t, _ in dead)}]"
         notify_list, baseline = st.diff_new(state, src.key, updates)
         st.save_state(config.STATE_FILE, state)
-        # ---- 批量过期内容拦截：数据源一次吐出一批"没见过但很旧"的条目（镜像站
-        # 返回历史内容的典型症状）→ 不逐条通知、不推 ekdb，只发一封异常邮件。
+        # ---- 过期内容拦截：数据源吐出"没见过但很旧"的条目（镜像站返回历史
+        # 内容的典型症状）→ 不逐条通知、不推 ekdb，只发一封异常邮件。
         # seen 已由 diff_new 登记，下轮不会再来；时间较新/未知的条目照常通知。
         stale = _stale_burst(src.key, notify_list, now_ts)
         n_new = len(notify_list)

@@ -128,8 +128,12 @@ instead of silently reporting "healthy". A full outage costs at most
 Candidates come from three independent families and are interleaved (one mirror, one
 feed, next mirror, ...): the teapawt nitter family (`X_MIRRORS`), FxEmbed's RSS output
 (`X_FEEDS`, `https://fxtwitter.com/<handle>/feed.xml` — an open-source Cloudflare
-Worker with a 2-minute public cache) and a few plain nitter instances. A failure in any
-one family only costs a few seconds before the next one is tried.
+Worker with a 2-minute public cache). A failure in either family only costs a few
+seconds before the next candidate is tried. The pool deliberately contains only the
+teapawt operator's endorsed domains (d420.net) and FxEmbed: several outside nitter
+instances were removed after they served ~123-item deep-history feeds (an account's
+years-old tweets) whenever their backends could answer, which passed the timeline
+check and flooded alerts at night.
 
 Timeline: the teapawt family was the only reliable one from 2026-11 to 2026-12-10. On
 2026-12-10 ~21:52 UTC X's `UserTweets` endpoint started failing intermittently for
@@ -141,12 +145,13 @@ several candidates and repeated rounds rather than on retries or proxies. Re-val
 the lists from time to time with
 `curl -A "Feedfetcher-Google" https://fxtwitter.com/<handle>/feed.xml`.
 
-Stale-burst guard (X sources only): when one check yields >= `BURST_MIN` new items
-and some were published more than `BURST_STALE_HOURS` ago, those items are recorded
-as seen but **not** mailed individually and not pushed to ekdb — a single alert lists
-them instead. Smaller batches, recent items and items without a publish time are
-notified exactly as before; the guard makes no network requests, so normal rounds are
-unaffected.
+Stale guard (X sources only): any new item published more than `BURST_STALE_HOURS`
+ago is recorded as seen but **not** mailed individually and not pushed to ekdb — a
+single alert email lists the round's stale items instead. The check ignores batch size
+(a Dec 26/29 2026 incident had 1–3 stale items per round slip past the old >=5
+threshold) and costs no requests: a healthy timeline never yields >24h-old new items,
+and genuinely missed tweets (e.g. found again after an outage) still reach you inside
+that alert. Recent items and items without a publish time are notified as before.
 
 State is committed even when the monitor step exits non-zero (rounds in which only
 X sources were due and all failed), so fail streaks and the round counter keep
