@@ -379,9 +379,9 @@
     "2138938550846709802"
    ],
    "baselined": true,
-   "last_checked_tick": 31345,
-   "last_checked_at": 1798823736.639019,
-   "fail_streak": 0
+   "last_checked_tick": 31346,
+   "last_checked_at": 1798824050.942831,
+   "fail_streak": 1
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
    "seen": [
@@ -444,8 +444,8 @@
     "PfvY5gsUs1I"
    ],
    "baselined": true,
-   "last_checked_tick": 31344,
-   "last_checked_at": 1798823433.646674,
+   "last_checked_tick": 31346,
+   "last_checked_at": 1798824050.942831,
    "fail_streak": 0
   },
   "youtube_UCT9b7yx6qEl0q994k4s6IEw": {
@@ -468,8 +468,8 @@
    ],
    "notified": [],
    "baselined": true,
-   "last_checked_tick": 31344,
-   "last_checked_at": 1798823433.646674,
+   "last_checked_tick": 31346,
+   "last_checked_at": 1798824050.942831,
    "fail_streak": 0
   },
   "tiktok_miyamoto_hiroji_": {
@@ -529,8 +529,8 @@
     "count-33"
    ],
    "baselined": true,
-   "last_checked_tick": 31344,
-   "last_checked_at": 1798823433.646674,
+   "last_checked_tick": 31346,
+   "last_checked_at": 1798824050.942831,
    "fail_streak": 0
   },
   "x_paonews_info": {
@@ -828,8 +828,8 @@
     "1649903868028010496"
    ],
    "baselined": true,
-   "last_checked_tick": 31345,
-   "last_checked_at": 1798823736.639019,
+   "last_checked_tick": 31346,
+   "last_checked_at": 1798824050.942831,
    "fail_streak": 0
   },
   "site_ek": {
@@ -1114,12 +1114,12 @@
     "DhpilmLq9GO"
    ],
    "baselined": true,
-   "last_checked_tick": 31344,
-   "last_checked_at": 1798823433.646674,
+   "last_checked_tick": 31346,
+   "last_checked_at": 1798824050.942831,
    "fail_streak": 0
   }
  },
- "tick": 31345,
+ "tick": 31346,
  "last_sweep_hour": "2027-01-01T17",
  "ig_anon_proxies": [
   {
@@ -1149,13 +1149,13 @@
   },
   {
    "proxy": "41.65.103.168:8080",
-   "ok_at": 1798823491.6848419,
+   "ok_at": 1798824066.5258489,
    "fails": 0
   },
   {
    "proxy": "45.234.61.197:999",
    "ok_at": 1798823494.9657993,
-   "fails": 0
+   "fails": 1
   }
  ],
  "ig_story_routes": {
