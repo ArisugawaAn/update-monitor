@@ -52,8 +52,8 @@
     "6a2cf524c8074cac"
    ],
    "baselined": true,
-   "last_checked_tick": 31264,
-   "last_checked_at": 1798799438.128886,
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
    "fail_streak": 0
   },
   "ig_story": {
@@ -379,8 +379,8 @@
     "2138938550846709802"
    ],
    "baselined": true,
-   "last_checked_tick": 31266,
-   "last_checked_at": 1798800036.075307,
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
    "fail_streak": 0
   },
   "youtube_UCcUcK64JLSZAPUfG07s-Wew": {
@@ -551,8 +551,8 @@
     "2106218675883888981"
    ],
    "baselined": true,
-   "last_checked_tick": 31264,
-   "last_checked_at": 1798799438.128886,
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
    "fail_streak": 0
   },
   "x_hmnews_info": {
@@ -627,8 +627,8 @@
     "2138234757846847848"
    ],
    "baselined": true,
-   "last_checked_tick": 31264,
-   "last_checked_at": 1798799438.128886,
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
    "fail_streak": 0
   },
   "x_elekashi_ofcl": {
@@ -826,9 +826,9 @@
     "1649903868028010496"
    ],
    "baselined": true,
-   "last_checked_tick": 31266,
-   "last_checked_at": 1798800036.075307,
-   "fail_streak": 2
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
+   "fail_streak": 0
   },
   "site_ek": {
    "seen": [
@@ -860,8 +860,8 @@
     "e3f848e860710f7c"
    ],
    "baselined": true,
-   "last_checked_tick": 31264,
-   "last_checked_at": 1798799438.128886,
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
    "fail_streak": 0
   },
   "site_ekfc": {
@@ -904,8 +904,8 @@
     "428"
    ],
    "baselined": true,
-   "last_checked_tick": 31264,
-   "last_checked_at": 1798799438.128886,
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
    "fail_streak": 0
   },
   "site_elephantsinc": {
@@ -921,8 +921,8 @@
     "news20261118"
    ],
    "baselined": true,
-   "last_checked_tick": 31264,
-   "last_checked_at": 1798799438.128886,
+   "last_checked_tick": 31267,
+   "last_checked_at": 1798800333.319522,
    "fail_streak": 0
   },
   "ig_post": {
@@ -1117,7 +1117,7 @@
    "fail_streak": 0
   }
  },
- "tick": 31266,
+ "tick": 31267,
  "last_sweep_hour": "2027-01-01T10",
  "ig_anon_proxies": [
   {
